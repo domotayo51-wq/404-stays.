@@ -1,0 +1,463 @@
+[
+  {
+    "slug": "woodlands-retreat",
+    "name": "Woodlands Retreat",
+    "area": "Upper Westside",
+    "type": "House",
+    "bedrooms": 3,
+    "bathrooms": 2.5,
+    "sleeps": 6,
+    "rate": 275,
+    "weekendRate": 300,
+    "cleaningFee": 150,
+    "weeklyDiscount": 10,
+    "monthlyDiscount": 20,
+    "checkIn": "3:00 PM",
+    "checkOut": "11:00 AM",
+    "tagline": "A wooded Upper Westside home with a stone fireplace and pool table.",
+    "summary": "Vaulted ceilings, a stone fireplace and a pool table, set among mature trees.",
+    "intro": [
+      "Woodlands Retreat is a three-bedroom house set among mature trees on Atlanta's Upper Westside, where the city feels much further away than it is.",
+      "The main room has vaulted ceilings and is built around a stone fireplace. The open kitchen has a large island where everyone ends up gathering, and the pool table keeps the evenings easy. Two and a half bathrooms keep mornings moving with a full house.",
+      "Families, small work teams and anyone relocating will find room to spread out. Free driveway parking and keyless entry mean you can arrive at any hour and settle straight in."
+    ],
+    "highlights": [
+      "Wooded setting",
+      "Stone fireplace wall",
+      "Pool table",
+      "Deck overlooking the trees"
+    ],
+    "amenities": [
+      "Vaulted ceilings",
+      "Open-plan kitchen with island",
+      "Stone fireplace",
+      "Pool table",
+      "Deck overlooking the woods",
+      "Free driveway parking",
+      "Fast WiFi",
+      "Smart TVs",
+      "Keyless entry",
+      "Smoke and carbon monoxide detectors",
+      "First aid kit",
+      "Fire extinguisher"
+    ],
+    "nearby": [
+      [
+        "Westside Provisions District",
+        "around 10 minutes by car"
+      ],
+      [
+        "Atlantic Station",
+        "around 10 minutes by car"
+      ],
+      [
+        "Chattahoochee River trails",
+        "about 15 minutes by car"
+      ],
+      [
+        "Westside Park at Bellwood Quarry",
+        "about 15 minutes by car"
+      ],
+      [
+        "Buckhead",
+        "around 15 minutes by car"
+      ],
+      [
+        "Hartsfield-Jackson Airport",
+        "about 25 minutes outside rush hour"
+      ]
+    ],
+    "faqs": [
+      [
+        "How many people does the house sleep?",
+        "Up to six across three bedrooms, with two and a half bathrooms."
+      ],
+      [
+        "Is there parking?",
+        "Yes, free driveway parking is included."
+      ],
+      [
+        "Does the fireplace work?",
+        "The stone fireplace is the centerpiece of the living room. We share instructions for using it safely when you arrive."
+      ],
+      [
+        "Is it suitable for a relocation or insurance stay?",
+        "Yes. The full kitchen, space to spread out and keyless entry make it a comfortable home for longer stays. Ask us about monthly terms."
+      ]
+    ],
+    "audiences": [
+      "Families",
+      "Work teams",
+      "Relocations"
+    ],
+    "bookingSite": "https://woodlandsretreatatl.com",
+    "engine": {
+      "propertyId": "a93e36a5-9bef-44ca-915a-f59fdf82cdd6",
+      "siteId": "cf329dc5-76f9-4202-b968-db988a23328a"
+    },
+    "rating": null,
+    "reviews": [],
+    "photos": {
+      "source": "local",
+      "hero": "01",
+      "card": "02",
+      "skip": []
+    }
+  },
+  {
+    "slug": "lithonia-family-home",
+    "name": "Lithonia Family Home",
+    "area": "Lithonia",
+    "type": "House",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "sleeps": 8,
+    "rate": 225,
+    "weekendRate": 250,
+    "cleaningFee": 150,
+    "weeklyDiscount": 10,
+    "monthlyDiscount": 20,
+    "checkIn": "3:00 PM",
+    "checkOut": "11:00 AM",
+    "tagline": "Four bedrooms, a games room and space for the whole family.",
+    "summary": "A downstairs suite, a garage games room with pool table and a deck out back.",
+    "intro": [
+      "Lithonia Family Home is a four-bedroom, three-bathroom house east of Atlanta with space for up to eight guests.",
+      "One bedroom suite sits downstairs with its own bathroom, which works well for grandparents or anyone who prefers to avoid the stairs. The garage has been turned into a games room with a pool table, and the deck out back is made for long breakfasts and summer evenings.",
+      "The full kitchen handles big family meals, and free driveway parking fits more than one car. It is a practical, comfortable base for family visits, reunions, sports weekends and longer stays while a home is being repaired."
+    ],
+    "highlights": [
+      "Downstairs bedroom suite",
+      "Games room with pool table",
+      "Deck",
+      "Parking for several cars"
+    ],
+    "amenities": [
+      "Downstairs bedroom suite with private bathroom",
+      "Deck",
+      "Garage games room with pool table",
+      "Full kitchen",
+      "Free driveway parking",
+      "Keyless entry",
+      "Smoke and carbon monoxide detectors",
+      "First aid kit",
+      "Fire extinguisher"
+    ],
+    "nearby": [
+      [
+        "Davidson-Arabia Mountain Nature Preserve",
+        "about 10 minutes by car"
+      ],
+      [
+        "The Mall at Stonecrest",
+        "about 10 minutes by car"
+      ],
+      [
+        "Stone Mountain Park",
+        "around 20 minutes by car"
+      ],
+      [
+        "Downtown Atlanta",
+        "roughly 25 minutes on I-20"
+      ],
+      [
+        "Hartsfield-Jackson Airport",
+        "about 30 minutes by car"
+      ]
+    ],
+    "faqs": [
+      [
+        "How many bedrooms are there?",
+        "Four bedrooms and three bathrooms, sleeping up to eight. One bedroom suite is on the ground floor with its own bathroom."
+      ],
+      [
+        "What is in the games room?",
+        "The converted garage has a pool table and space to hang out away from the main living area."
+      ],
+      [
+        "Is there parking for more than one car?",
+        "Yes, the driveway has free parking for several cars."
+      ],
+      [
+        "Is it a good fit for an insurance or relocation stay?",
+        "Yes. Families staying while their home is repaired use it often. Send us your dates and we will help with the details."
+      ]
+    ],
+    "audiences": [
+      "Families",
+      "Insurance stays",
+      "Groups"
+    ],
+    "bookingSite": "https://lithoniafamilyhome.com",
+    "engine": {
+      "propertyId": "fd9e1add-bd8a-48ea-bc4b-9baf9b0ad9b3",
+      "siteId": "d96ded07-aa44-439d-bb2b-8e7dde928707"
+    },
+    "rating": null,
+    "reviews": [],
+    "photos": {
+      "hero": null,
+      "card": null,
+      "skip": []
+    }
+  },
+  {
+    "slug": "piedmont-park-place",
+    "name": "Piedmont Park Place",
+    "area": "Midtown",
+    "type": "Apartment",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "sleeps": 4,
+    "rate": 103,
+    "weekendRate": null,
+    "cleaningFee": 85,
+    "weeklyDiscount": 10,
+    "monthlyDiscount": 20,
+    "checkIn": "3:00 PM",
+    "checkOut": "11:00 AM",
+    "tagline": "A calm Midtown base, steps from Piedmont Park and the BeltLine.",
+    "summary": "A modern one-bedroom near Piedmont Park, with a sofa bed, full kitchen and workspace.",
+    "intro": [
+      "Piedmont Park Place is a modern one-bedroom apartment on a quiet Midtown street, close enough to Piedmont Park that a morning run starts at the front door.",
+      "The bedroom has a full-size bed and the living room has a sofa bed, so two couples or a small family can share comfortably. The kitchen is fully equipped, the WiFi is fast enough for video calls, and there is a desk for the working part of the week.",
+      "It suits stays of a week or longer: a project in Midtown, a hospital rotation, time between homes, or a slower visit to the city."
+    ],
+    "highlights": [
+      "5 minutes to Piedmont Park",
+      "Near the BeltLine",
+      "Workspace",
+      "Sofa bed"
+    ],
+    "amenities": [
+      "Sofa bed",
+      "Modern bathroom",
+      "Full kitchen",
+      "Fast WiFi",
+      "Smart TV",
+      "Workspace",
+      "Smoke and carbon monoxide detectors",
+      "First aid kit",
+      "Fire extinguisher"
+    ],
+    "nearby": [
+      [
+        "Piedmont Park, 12th Street entrance",
+        "about 5 minutes on foot"
+      ],
+      [
+        "BeltLine Eastside Trail",
+        "around 10 minutes on foot"
+      ],
+      [
+        "Midtown MARTA station",
+        "about 10 minutes on foot"
+      ],
+      [
+        "Atlanta Botanical Garden",
+        "roughly 15 minutes on foot"
+      ],
+      [
+        "Hartsfield-Jackson Airport",
+        "around 25 minutes by MARTA"
+      ]
+    ],
+    "faqs": [
+      [
+        "How many people can stay?",
+        "Up to four. There is a bed in the bedroom and a sofa bed in the living room."
+      ],
+      [
+        "How close is Piedmont Park?",
+        "About five minutes on foot to the 12th Street entrance. The Eastside BeltLine trail is around ten minutes away."
+      ],
+      [
+        "Is there somewhere to work?",
+        "Yes. There is a dedicated workspace and fast WiFi that handles video calls."
+      ],
+      [
+        "Can I get to the airport without a car?",
+        "Yes. Midtown MARTA station is about a ten minute walk and the train reaches Hartsfield-Jackson in around 25 minutes."
+      ]
+    ],
+    "audiences": [
+      "Couples",
+      "Work trips",
+      "Hospital rotations"
+    ],
+    "bookingSite": "https://piedmontparkplace.com",
+    "engine": {
+      "propertyId": "30fff7b6-1840-4dcd-bb22-d98929b9f875",
+      "siteId": "50c61a0a-ad6b-42e0-ab00-031c634927a9"
+    },
+    "rating": {
+      "value": 5.0,
+      "count": 8,
+      "source": "Airbnb"
+    },
+    "reviews": [
+      {
+        "name": "Hayley",
+        "month": "June 2026",
+        "text": "I really enjoyed my stay here! It was my first time in Atlanta and this was a nice location for a solo traveler. It’s very walkable and near a lot of restaurants, stores and the beltline. It’s also is short walk to Piedmont Park and the botanical garden which were beautiful. The apartment was cute, very clean and the host was responsive and helpful. It looked exactly like the pictures and was very cozy and private. I would come stay again!",
+        "source": "Airbnb",
+        "rating": 5
+      },
+      {
+        "name": "Michael",
+        "month": "July 2026",
+        "text": "We had an enjoyable stay overall. The apartment is in a great location with easy access to restaurants, shops, and everything we wanted to do during our visit. The space itself is very cute, and we especially appreciated the full-length mirrors, which are a thoughtful touch that you don't often find in Airbnbs. Communication with Ayotomi and Marie was excellent. They were friendly, responsive, and clearly care about creating a great experience for their guests. Overall, we enjoyed our stay and think this property has a lot going for it. We'd be happy to stay here again on a future trip to Atlanta.",
+        "source": "Airbnb",
+        "rating": 5
+      },
+      {
+        "name": "Xining",
+        "month": "July 2026",
+        "text": "We had a great stay! The place was clean, comfortable, and convenient. Would recommend!",
+        "source": "Airbnb",
+        "rating": 5
+      },
+      {
+        "name": "Damar",
+        "month": "October 2026",
+        "text": "Nice, clean and beautiful home, host was responsive. Also the location is great, close to a lot of things to do in the area.",
+        "source": "Airbnb",
+        "rating": 5
+      }
+    ],
+    "photos": {
+      "hero": null,
+      "card": null,
+      "skip": []
+    }
+  },
+  {
+    "slug": "midtown-park-suite",
+    "name": "Midtown Park Suite",
+    "area": "Midtown",
+    "type": "Apartment",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "sleeps": 4,
+    "rate": 131,
+    "weekendRate": null,
+    "cleaningFee": 85,
+    "weeklyDiscount": 10,
+    "monthlyDiscount": 20,
+    "checkIn": "3:00 PM",
+    "checkOut": "11:00 AM",
+    "tagline": "Midtown living with free parking and room to work.",
+    "summary": "A one-bedroom suite near Piedmont Park with free parking, a washer and a workspace.",
+    "intro": [
+      "Midtown Park Suite is a one-bedroom apartment built for people who are in Atlanta to get things done, then want to enjoy the city in the evening.",
+      "Free parking is the first thing guests mention. In Midtown that alone saves real money over a week. Inside there is a full kitchen, a washer, fast WiFi and a workspace, so a long stay feels like living here rather than visiting.",
+      "Tech Square, the Midtown office towers and Emory University Hospital Midtown are a short drive away. When the work is done, Piedmont Park and the restaurants of Peachtree Street are close by."
+    ],
+    "highlights": [
+      "Free parking",
+      "In-unit washer",
+      "Workspace",
+      "Walk to Piedmont Park"
+    ],
+    "amenities": [
+      "Free parking",
+      "Fast WiFi",
+      "Workspace",
+      "Full kitchen",
+      "Washer",
+      "Smoke and carbon monoxide detectors",
+      "First aid kit",
+      "Fire extinguisher"
+    ],
+    "nearby": [
+      [
+        "Piedmont Park",
+        "a short walk"
+      ],
+      [
+        "Emory University Hospital Midtown",
+        "around 5 minutes by car"
+      ],
+      [
+        "Georgia Tech and Tech Square",
+        "about 10 minutes by car"
+      ],
+      [
+        "Fox Theatre and Woodruff Arts Center",
+        "a short drive"
+      ],
+      [
+        "I-75/85 on-ramps",
+        "a few minutes away"
+      ]
+    ],
+    "faqs": [
+      [
+        "Is parking really free?",
+        "Yes. One parking space is included at no extra charge. The parking area is reached through a narrow alley, so very wide vehicles may struggle."
+      ],
+      [
+        "Can I work from the suite?",
+        "Yes. There is a workspace and fast WiFi suitable for video calls and large uploads."
+      ],
+      [
+        "Is there laundry?",
+        "Yes, there is a washer in the apartment."
+      ],
+      [
+        "Can my company pay for the stay?",
+        "Yes. Book with a company card, or send us a corporate enquiry and we will arrange invoicing details."
+      ]
+    ],
+    "audiences": [
+      "Corporate travelers",
+      "Hospital staff",
+      "Extended stays"
+    ],
+    "bookingSite": "https://midtownparksuite.com",
+    "engine": {
+      "propertyId": "a2659715-0b79-43d6-adfe-718ee98dcf62",
+      "siteId": "2365535a-6d45-4958-88bc-f4edb7fca1f6"
+    },
+    "rating": {
+      "value": 5.0,
+      "count": 9,
+      "source": "Airbnb"
+    },
+    "reviews": [
+      {
+        "name": "Emily",
+        "month": "June 2026",
+        "text": "I stayed here for an extended stay, and it was one of my favorite Airbnbs. The hosts are so friendly, the front porch is great, and it's so comfortable. I am an Atlanta local and the location is hard to beat in Midtown! I look forward to booking this place again!",
+        "source": "Airbnb",
+        "rating": 5
+      },
+      {
+        "name": "Christopher",
+        "month": "July 2026",
+        "text": "Really enjoyed staying here! Great location and exactly what we were looking for. The hosts are very responsive and extremely accommodating. 10/10 would recommend and absolutely stay again!",
+        "source": "Airbnb",
+        "rating": 5
+      },
+      {
+        "name": "Emilie",
+        "month": "July 2026",
+        "text": "One of my favorite places I’ve stayed! Don’t pass on this one!",
+        "source": "Airbnb",
+        "rating": 5
+      },
+      {
+        "name": "Rick",
+        "month": "July 2026",
+        "text": "I had an amazing stay at Ayotomi's, it was a great location , walking distance to the the park and plenty of restaurants near by. I plan on stying here again in the future. Thanks for an awesome stay",
+        "source": "Airbnb",
+        "rating": 5
+      }
+    ],
+    "photos": {
+      "hero": null,
+      "card": null,
+      "skip": []
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "name": "404 Stays",
+  "origin": "https://404stays.com",
+  "headline": "Exceptional homes. Effortless stays.",
+  "subheadline": "Beautifully furnished apartments and private homes across Atlanta.",
+  "email": "hello@404stays.com",
+  "phone": "+1 (470) 649-5176",
+  "phoneHref": "+14706495176",
+  "city": "Atlanta, Georgia",
+  "minNights": 5,
+  "directDiscountPercent": 10,
+  "depositNote": "Pay 50% to confirm and the balance 14 days before arrival. Arriving within 14 days? You pay in full when you book.",
+  "cancellation": "Cancel 14 or more days before check-in for a full refund. Cancel between 7 and 14 days before check-in for a 50% refund. Cancellations within 7 days of check-in are not refunded.",
+  "houseRules": [
+    "No smoking",
+    "No pets",
+    "No parties or events"
+  ],
+  "engine": {
+    "supabaseUrl": "https://c--0629c3a3-b603-4c8f-af7d-22db81f96252-prod.lovable.cloud",
+    "publishableKey": "sb_publishable_QVoqSSzp-IWXL3FzRMkm2A_nkIwi8C2"
+  },
+  "analytics": {
+    "ga4": "",
+    "googleAdsId": "",
+    "googleAdsBookingLabel": "",
+    "metaPixel": ""
+  },
+  "heroHome": "woodlands-retreat"
+}

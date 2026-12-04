@@ -1,0 +1,38 @@
+name: Build site
+# Regenerates public/ whenever property data, templates or styles change,
+# so adding a home only needs an edit to data/properties.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - src/**
+      - scripts/build.mjs
+permissions:
+  contents: write
+concurrency:
+  group: site-content
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node scripts/build.mjs
+      - run: node scripts/check.mjs
+      - name: Commit rebuilt pages
+        run: |
+          git config user.name "404 Stays Site Build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public
+          if git diff --cached --quiet; then echo "Pages already up to date"; exit 0; fi
+          git commit -m "Rebuild site pages"
+          git pull --rebase
+          git push

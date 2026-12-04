@@ -1,58 +1,93 @@
-"""Import publicly displayed property photographs into local web assets.
-Run with Python 3, playwright and Pillow. No signed URLs are persisted."""
-from pathlib import Path
-from io import BytesIO
-from PIL import Image, ImageOps
-from playwright.sync_api import sync_playwright
-import sys
+"""Import every published property photograph into the repository.
 
-SITES = {
-    "woodlands-retreat": ("https://woodlandsretreatatl.com/", "moores-mill-house"),
-    "lithonia-family-home": ("https://lithoniafamilyhome.com/", "lithonia-family-home"),
-    "piedmont-park-place": ("https://piedmontparkplace.com/", "modern-midtown-flat-piedmont-park"),
-    "midtown-park-suite": ("https://midtownparksuite.com/", "midtown-1br-piedmont-park-free-parking"),
-}
-out = Path("assets")
-out.mkdir(exist_ok=True)
-failed = []
-with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
-    context = browser.new_context(viewport={"width":1440,"height":1000})
-    for slug,(url,folder) in SITES.items():
-        page = context.new_page()
+Reads the photo list for each live property from the booking engine's public
+API (the same list the live property websites show, in the same order), then
+downloads each image, fixes orientation, and writes two optimized WebP sizes:
+
+    public/photos/<site-slug>/NN.webp      (max 1800 px)
+    public/photos/<site-slug>/NN-800.webp  (max 800 px)
+
+and a manifest at data/photos.json with dimensions for each photo.
+
+Signed storage URLs are used only in memory and are never written to disk.
+The publishable key below is the public browser key the live sites already
+ship; it can only read data that is public anyway.
+
+Run: python scripts/import_photos.py   (needs Pillow)
+"""
+from __future__ import annotations
+
+import json
+import sys
+import urllib.request
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+SUPABASE_URL = "https://c--0629c3a3-b603-4c8f-af7d-22db81f96252-prod.lovable.cloud"
+PUBLISHABLE_KEY = "sb_publishable_QVoqSSzp-IWXL3FzRMkm2A_nkIwi8C2"
+SIZES = {"": 1800, "-800": 800}
+
+
+def get(url: str, headers: dict | None = None) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "404stays-photo-import", **(headers or {})})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def main() -> int:
+    properties = json.loads((ROOT / "data" / "properties.json").read_text())
+    manifest: dict[str, list[dict]] = {}
+    mf = ROOT / "data" / "photos.json"
+    existing = json.loads(mf.read_text()) if mf.exists() else {}
+    failed: list[str] = []
+    for prop in properties:
+        slug, engine_id = prop["slug"], prop["engine"]["propertyId"]
+        if prop.get("photos", {}).get("source") == "local":
+            # Professional set supplied directly; keep the files already in the repo.
+            manifest[slug] = existing.get(slug, [])
+            print(f"{slug}: kept {len(manifest[slug])} local photos")
+            continue
+        api = f"{SUPABASE_URL}/rest/v1/properties?select=photos&status=eq.live&id=eq.{engine_id}"
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_function("(folder) => [...document.images].some(i => (i.currentSrc || i.src).includes('/property-photos/'+folder+'/'))", arg=folder, timeout=45000)
-            for _ in range(8):
-                page.evaluate("window.scrollBy(0,700)")
-                page.wait_for_timeout(250)
-            urls = page.evaluate("""folder => [...new Set([...document.images].map(i=>i.currentSrc||i.src).filter(s=>s.includes('/property-photos/'+folder+'/')))]""",folder)
-            saved = 0
-            seen = set()
-            for src in urls:
-                try:
-                    resp = context.request.get(src, timeout=25000)
-                    if not resp.ok: continue
-                    im = ImageOps.exif_transpose(Image.open(BytesIO(resp.body()))).convert("RGB")
-                    if min(im.size)<350: continue
-                    key = src.split("?")[0]
-                    if key in seen: continue
-                    seen.add(key)
-                    im.thumbnail((1800,1200))
-                    filename = slug+".webp" if saved==0 else f"{slug}-{saved+1}.webp"
-                    im.save(out/filename, "WEBP", quality=85, method=6)
-                    saved+=1
-                    if saved>=4: break
-                except Exception:
-                    continue
-            print(f"{slug}: {saved} images saved")
-            if not saved: failed.append(slug)
-        except Exception:
+            rows = json.loads(get(api, {"apikey": PUBLISHABLE_KEY, "Authorization": f"Bearer {PUBLISHABLE_KEY}"}))
+            urls = rows[0]["photos"] if rows else []
+        except Exception as exc:  # noqa: BLE001
+            print(f"{slug}: could not read photo list ({type(exc).__name__})", file=sys.stderr)
             failed.append(slug)
-            print(f"{slug}: public gallery unavailable",file=sys.stderr)
-        finally:
-            page.close()
-    browser.close()
-if failed:
-    print("Missing covers: "+", ".join(failed),file=sys.stderr)
-    sys.exit(1)
+            continue
+        out = ROOT / "public" / "photos" / slug
+        out.mkdir(parents=True, exist_ok=True)
+        for old in out.glob("*.webp"):
+            old.unlink()
+        items = []
+        for url in urls:
+            try:
+                im = ImageOps.exif_transpose(Image.open(BytesIO(get(url)))).convert("RGB")
+            except Exception:  # noqa: BLE001
+                continue
+            if min(im.size) < 400:
+                continue
+            n = f"{len(items) + 1:02d}"
+            for suffix, edge in SIZES.items():
+                copy = im.copy()
+                copy.thumbnail((edge, edge), Image.LANCZOS)
+                copy.save(out / f"{n}{suffix}.webp", "WEBP", quality=82, method=6)
+            w, h = im.size
+            scale = min(1, 1800 / max(w, h))
+            items.append({"n": n, "w": round(w * scale), "h": round(h * scale)})
+        manifest[slug] = items
+        print(f"{slug}: {len(items)} photos")
+        if not items:
+            failed.append(slug)
+    (ROOT / "data" / "photos.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    if failed:
+        print("Missing photos for: " + ", ".join(failed), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,355 @@
+[
+  {
+    "slug": "corporate-housing",
+    "nav": "Corporate housing",
+    "title": "Corporate Housing in Atlanta | Furnished Homes for Teams | 404 Stays",
+    "description": "Furnished corporate housing in Midtown and across Atlanta. Workspaces, fast WiFi, free parking options and monthly rates for business travelers and teams.",
+    "eyebrow": "Corporate housing · Atlanta",
+    "h1": "Corporate housing that feels like home.",
+    "lead": "Furnished apartments and houses for project teams, consultants and new hires. Fast WiFi, real workspaces and a single point of contact from enquiry to check-out.",
+    "points": [
+      [
+        "Ready for work",
+        "Dedicated workspaces and WiFi that handles video calls in every residence."
+      ],
+      [
+        "Longer-stay rates",
+        "Weekly stays save 10% and monthly stays save 20% on the nightly rate, before any direct-booking saving."
+      ],
+      [
+        "One contact",
+        "Our reservations team handles dates, extensions and changes directly with you or your travel manager."
+      ],
+      [
+        "Flexible payment",
+        "Pay by company card when you book, or ask us to arrange a payment link for your accounts team."
+      ]
+    ],
+    "homes": [
+      "midtown-park-suite",
+      "piedmont-park-place",
+      "woodlands-retreat"
+    ],
+    "enquiryType": "corporate",
+    "faqs": [
+      [
+        "Can we book for several employees at once?",
+        "Yes. Tell us the number of people, dates and preferred areas and we will put together the options that fit."
+      ],
+      [
+        "Do you offer monthly stays?",
+        "Yes. Stays of 28 nights or more receive a 20% long-stay discount on the nightly rate."
+      ],
+      [
+        "Can our company pay directly?",
+        "Yes. Book with a company card, or ask us for a payment link that your accounts team can settle."
+      ]
+    ]
+  },
+  {
+    "slug": "insurance-housing",
+    "nav": "Insurance relocation",
+    "title": "Insurance Relocation Housing in Atlanta | Furnished Homes | 404 Stays",
+    "description": "Furnished homes in Atlanta for families displaced by fire, flood or storm damage. Space for the whole household, full kitchens and monthly stays for insurance relocations.",
+    "eyebrow": "Insurance relocation · Atlanta",
+    "h1": "A comfortable home while yours is repaired.",
+    "lead": "When a home is damaged, families need more than a hotel room. We offer furnished houses and apartments with full kitchens, laundry and space to keep daily life going.",
+    "points": [
+      [
+        "Room for the household",
+        "Houses with up to four bedrooms, sleeping up to eight, plus one-bedroom apartments for smaller households."
+      ],
+      [
+        "Built for longer stays",
+        "Full kitchens, parking and keyless entry. Monthly stays receive a 20% long-stay discount."
+      ],
+      [
+        "Working with adjusters",
+        "Send us the policyholder's needs and dates. We respond with suitable homes and clear pricing for approval."
+      ],
+      [
+        "Extensions",
+        "Repairs often run long. Tell us early and we will do our best to extend the stay in the same home."
+      ]
+    ],
+    "homes": [
+      "lithonia-family-home",
+      "woodlands-retreat",
+      "midtown-park-suite"
+    ],
+    "enquiryType": "insurance",
+    "faqs": [
+      [
+        "Do you work with insurance adjusters and relocation companies?",
+        "Yes. Submit an enquiry with the household size, dates and area, and we will reply with options and pricing."
+      ],
+      [
+        "How quickly can a family move in?",
+        "That depends on availability for the dates. Enquire with the earliest move-in date and we will confirm what is open."
+      ],
+      [
+        "Are pets allowed?",
+        "Our current homes do not accept pets. Let us know in your enquiry if this is a requirement."
+      ]
+    ]
+  },
+  {
+    "slug": "alternative-living-expense-housing",
+    "nav": "ALE housing",
+    "title": "Additional Living Expense (ALE) Housing in Atlanta | 404 Stays",
+    "description": "Furnished ALE accommodation in Atlanta for policyholders covered by additional living expense benefits. Family homes, full kitchens and clear pricing for adjusters.",
+    "eyebrow": "Additional living expense · Atlanta",
+    "h1": "ALE housing with clear, simple pricing.",
+    "lead": "For policyholders using additional living expense coverage, we provide furnished homes with the space and kitchen a family needs, priced clearly for adjuster approval.",
+    "points": [
+      [
+        "Clear quotes",
+        "Nightly rate, cleaning fee and any long-stay discount itemized up front, so approval is straightforward."
+      ],
+      [
+        "Comparable comfort",
+        "Multi-bedroom houses with parking and full kitchens, closer to home life than a hotel."
+      ],
+      [
+        "Monthly terms",
+        "Stays of 28 nights or more receive a 20% discount on the nightly rate."
+      ],
+      [
+        "Responsive team",
+        "A real person replies to every enquiry and stays in touch through the stay."
+      ]
+    ],
+    "homes": [
+      "lithonia-family-home",
+      "woodlands-retreat",
+      "piedmont-park-place"
+    ],
+    "enquiryType": "insurance",
+    "faqs": [
+      [
+        "What information do you need for a quote?",
+        "Household size, bedrooms needed, preferred area, the expected start date and estimated length of stay."
+      ],
+      [
+        "Can the stay be extended?",
+        "Usually, subject to availability. Let us know as early as possible."
+      ]
+    ]
+  },
+  {
+    "slug": "film-production-housing",
+    "nav": "Film & production",
+    "title": "Film and Production Crew Housing in Atlanta | 404 Stays",
+    "description": "Furnished houses and apartments for film, TV and production crews working in Atlanta. Parking, full kitchens and weekly or monthly stays.",
+    "eyebrow": "Film & production · Atlanta",
+    "h1": "Crew housing for Atlanta productions.",
+    "lead": "Comfortable, furnished homes for cast and crew on location. Houses for teams who want to share, apartments for heads of department, and one team handling the bookings.",
+    "points": [
+      [
+        "Houses and apartments",
+        "Share a three or four-bedroom house, or give key crew a private Midtown apartment."
+      ],
+      [
+        "Parking included",
+        "Free driveway parking at our houses and a dedicated space at Midtown Park Suite."
+      ],
+      [
+        "Weekly and monthly",
+        "Long-stay discounts apply automatically: 10% for a week or more, 20% for 28 nights or more."
+      ],
+      [
+        "Schedule changes",
+        "Shoots move. Tell us and we will work with you on extensions and date changes where availability allows."
+      ]
+    ],
+    "homes": [
+      "woodlands-retreat",
+      "lithonia-family-home",
+      "midtown-park-suite"
+    ],
+    "enquiryType": "corporate",
+    "faqs": [
+      [
+        "Can you house a whole department?",
+        "Send us the headcount, dates and the area you are filming in, and we will put together a plan."
+      ],
+      [
+        "Is there space to work?",
+        "Yes. Our apartments include workspaces and every home has fast WiFi."
+      ]
+    ]
+  },
+  {
+    "slug": "monthly-furnished-rentals",
+    "nav": "Monthly rentals",
+    "title": "Monthly Furnished Rentals in Atlanta | 404 Stays",
+    "description": "Furnished monthly rentals in Midtown and across Atlanta. Stays of 28 nights or more save 20% on the nightly rate. Full kitchens, WiFi and flexible dates.",
+    "eyebrow": "Monthly stays · Atlanta",
+    "h1": "Furnished homes by the month.",
+    "lead": "Move in with a suitcase. Our residences come fully furnished with equipped kitchens, fast WiFi and everything you need for a month or more in Atlanta.",
+    "points": [
+      [
+        "20% monthly saving",
+        "Stays of 28 nights or more receive 20% off the nightly rate automatically."
+      ],
+      [
+        "Book direct",
+        "Booking with us directly takes a further 10% off, applied at checkout."
+      ],
+      [
+        "Furnished properly",
+        "Comfortable beds, full kitchens, workspaces and smart TVs."
+      ],
+      [
+        "Easy arrival",
+        "Keyless entry means you can arrive whenever your flight lands."
+      ]
+    ],
+    "homes": [
+      "piedmont-park-place",
+      "midtown-park-suite",
+      "lithonia-family-home",
+      "woodlands-retreat"
+    ],
+    "enquiryType": "stay",
+    "faqs": [
+      [
+        "How does monthly pricing work?",
+        "Stays of 28 nights or more receive 20% off the nightly rate, and booking direct takes a further 10% off. Your exact total is shown before you pay."
+      ],
+      [
+        "How do payments work?",
+        "You pay 50% to confirm and the balance 14 days before arrival. For arrivals within 14 days, you pay in full when you book."
+      ]
+    ]
+  },
+  {
+    "slug": "contractor-housing",
+    "nav": "Contractor housing",
+    "title": "Contractor and Work Crew Housing in Atlanta | 404 Stays",
+    "description": "Furnished houses for contractors and work crews in Atlanta. Separate bedrooms, full kitchens, laundry and parking for several vehicles.",
+    "eyebrow": "Contractors & crews · Atlanta",
+    "h1": "Better than a motel for your crew.",
+    "lead": "Separate bedrooms, a full kitchen to cut daily food costs and parking for the work vehicles. Our houses give crews a proper place to rest between shifts.",
+    "points": [
+      [
+        "Separate bedrooms",
+        "Three and four-bedroom houses sleeping six to eight."
+      ],
+      [
+        "Parking for vehicles",
+        "Free driveway parking at both houses."
+      ],
+      [
+        "Lower daily costs",
+        "Full kitchens let crews cook instead of eating out every night."
+      ],
+      [
+        "Weekly discounts",
+        "10% off for stays of a week or more, 20% off for 28 nights or more."
+      ]
+    ],
+    "homes": [
+      "lithonia-family-home",
+      "woodlands-retreat"
+    ],
+    "enquiryType": "corporate",
+    "faqs": [
+      [
+        "Can we park work trucks?",
+        "Both houses have free driveway parking. Tell us the number and size of vehicles in your enquiry."
+      ],
+      [
+        "Are the houses suitable for shift work?",
+        "Yes. Keyless entry means crew members can come and go at any hour."
+      ]
+    ]
+  },
+  {
+    "slug": "executive-relocation-housing",
+    "nav": "Executive relocation",
+    "title": "Executive Relocation Housing in Atlanta | 404 Stays",
+    "description": "Furnished executive relocation housing in Atlanta. Private homes and Midtown apartments for executives and their families while they settle in.",
+    "eyebrow": "Executive relocation · Atlanta",
+    "h1": "A private home while you settle in.",
+    "lead": "Relocating to Atlanta is easier from a calm, well-furnished home. Our Midtown apartments and private houses give executives and their families space to settle before they buy or rent.",
+    "points": [
+      [
+        "Private and furnished",
+        "Whole homes, never shared, ready on arrival."
+      ],
+      [
+        "Central or leafy",
+        "Walkable Midtown near Piedmont Park, or a wooded house on the Upper Westside."
+      ],
+      [
+        "Monthly stays",
+        "Stays of 28 nights or more receive 20% off the nightly rate."
+      ],
+      [
+        "Personal service",
+        "One team handles your dates, extensions and any requests during the stay."
+      ]
+    ],
+    "homes": [
+      "woodlands-retreat",
+      "midtown-park-suite",
+      "piedmont-park-place"
+    ],
+    "enquiryType": "corporate",
+    "faqs": [
+      [
+        "Can family members stay too?",
+        "Yes. Woodlands Retreat sleeps six and Lithonia Family Home sleeps eight."
+      ],
+      [
+        "Can our relocation company book on our behalf?",
+        "Yes. Relocation managers can enquire with the dates and requirements and we will reply directly."
+      ]
+    ]
+  },
+  {
+    "slug": "extended-stays",
+    "nav": "Extended stays",
+    "title": "Extended Stays in Atlanta | Furnished Homes | 404 Stays",
+    "description": "Extended-stay furnished homes in Atlanta for travel nurses, hospital rotations, relocations and longer visits. Weekly and monthly discounts when you book direct.",
+    "eyebrow": "Extended stays · Atlanta",
+    "h1": "Stay a little longer.",
+    "lead": "For travel nurses, hospital rotations, projects and time between homes, our residences are set up for real life: full kitchens, laundry and space to work.",
+    "points": [
+      [
+        "Near the hospitals",
+        "Midtown Park Suite is around five minutes by car from Emory University Hospital Midtown."
+      ],
+      [
+        "Automatic discounts",
+        "10% off for a week or more and 20% off for 28 nights or more."
+      ],
+      [
+        "Book direct and save",
+        "A further 10% direct-booking discount, applied at checkout."
+      ],
+      [
+        "Five-night minimum",
+        "Our homes are set up for stays of five nights or longer."
+      ]
+    ],
+    "homes": [
+      "midtown-park-suite",
+      "piedmont-park-place",
+      "lithonia-family-home",
+      "woodlands-retreat"
+    ],
+    "enquiryType": "stay",
+    "faqs": [
+      [
+        "Do you host travel nurses?",
+        "Yes. Our Midtown apartments are close to the city's major hospitals. Tell us your contract dates when you enquire."
+      ],
+      [
+        "What is the minimum stay?",
+        "Five nights."
+      ]
+    ]
+  }
+]

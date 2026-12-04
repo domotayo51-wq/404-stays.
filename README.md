@@ -1,7 +1,34 @@
-# 404 Stays
+# 404 Stays website
 
-Luxury Atlanta accommodation website. Static HTML, CSS and JavaScript, no paid builder or runtime dependencies.
+Static, data-driven site for 404 Stays, served by Cloudflare Workers (static assets + a small Worker for enquiries). No paid services, no runtime dependencies.
 
-Development preview only. Existing property sites remain the booking destinations. Search filters the collection by guest count and area, not live inventory. No payment processing or booking credentials are stored here.
+## How it fits together
 
-Before public launch: add approved actual property photography in assets/, confirm capacity and amenities, connect a documented booking engine, verify total pricing and policies, test checkout and consent, and deploy with commercial-compatible hosting. Keep current domains live until tested. Repository is public: never commit credentials or signed private asset URLs.
+- **Pages** are generated into `public/` by `scripts/build.mjs` from `data/`.
+- **Bookings** are not taken here. "Reserve" hands the guest's dates and guest count to the live booking engine (the Lovable "404 Stays Direct" app) on each property's own domain, e.g. `https://woodlandsretreatatl.com/book?checkIn=…&checkOut=…&guests=…`. That engine owns availability, iCal sync, pricing, Stripe payments, confirmation emails and booking records, so there is one booking database and no double-booking risk.
+- **Live availability and prices** on this site are read in the browser from the engine's public, read-only API (blocked dates, rates, price overrides, direct discount). The quote logic in `src/app.js` mirrors the engine's `computeQuote`.
+- **Enquiries** post to `/api/enquiry` (`worker/index.js`), which saves them in the engine's `enquiries` table and forwards them to the 404 CRM (`404luxemanagement.com/api/public/stays-enquiry`) when the `STAYS_CRM_KEY` Worker secret is set.
+
+## Add a new home
+
+1. Add an entry to `data/properties.json` (copy an existing one; `engine.propertyId` and `bookingSite` come from the booking engine).
+2. Run the **Import property photography** workflow (Actions tab → Run workflow). It pulls every published photo for each home from the engine, optimizes them and rebuilds the site. For a professional set supplied directly, put files in `public/photos/<slug>/` and set `"photos": {"source": "local"}`.
+3. Push. The **Build site** workflow regenerates `public/` and Cloudflare deploys automatically.
+
+Curate photos per home with `photos.hero`, `photos.card` (photo numbers like `"03"`) and `photos.skip`.
+
+## Commands
+
+```
+node scripts/build.mjs      # build public/
+node scripts/check.mjs      # check links, images, metadata, structured data
+python3 scripts/import_photos.py
+npx wrangler deploy         # manual deploy (Cloudflare builds deploy on push)
+```
+
+## Settings to finish
+
+- `STAYS_CRM_KEY` Worker secret (Cloudflare → Workers → 404-stays → Settings → Variables and secrets). Value: the `WEB_ENQUIRY_KEY` used by the 404 CRM. Without it, enquiries are still saved in the booking engine admin but no alert is sent.
+- Analytics IDs in `data/site.json` (`ga4`, `googleAdsId`, `metaPixel`). Tags load only after visitor consent.
+
+Repository is public: never commit secret keys, service-role keys or signed storage URLs. The engine publishable key in this repo is the public browser key and only reads public data.

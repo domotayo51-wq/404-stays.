@@ -1,0 +1,11 @@
+{
+  "name": "404-stays",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "photos": "python3 scripts/import_photos.py",
+    "deploy": "npx wrangler deploy"
+  }
+}
