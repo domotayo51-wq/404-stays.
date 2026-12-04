@@ -268,13 +268,13 @@ function homePage() {
 <section class="split dark">
   <div class="split-media">${img(pick(homeBy("lithonia-family-home"), "card"), "A furnished bedroom at Lithonia Family Home", { sizes: "(min-width: 900px) 50vw, 100vw" })}</div>
   <div class="split-copy">
-    <p class="eyebrow light">Corporate, insurance & extended stays</p>
+    <p class="eyebrow">Corporate, insurance & extended stays</p>
     <h2>Housing for teams, families and longer assignments.</h2>
     <p>Furnished apartments and multi-bedroom houses with full kitchens, workspaces and parking. Weekly stays save 10% and monthly stays save 20%, with one team handling everything from quote to check-out.</p>
     <ul class="link-list">
       ${audiences.slice(0, 7).map((a) => `<li><a href="/${a.slug}/">${esc(a.nav)}<span aria-hidden="true">→</span></a></li>`).join("")}
     </ul>
-    <a class="btn btn-gold" href="/corporate-housing/#enquire">Request a quote</a>
+    <a class="btn" href="/corporate-housing/#enquire">Request a quote</a>
   </div>
 </section>
 
@@ -311,7 +311,7 @@ ${faqBlock([
 <section class="section cta-band"><div class="wrap cta-inner">
   <h2>Planning a longer or larger stay?</h2>
   <p>Tell us the dates, number of people and area. We reply with options and clear pricing.</p>
-  <div class="cta-actions"><a class="btn btn-gold" href="/contact/">Send an enquiry</a><a class="btn btn-ghost light" href="tel:${site.phoneHref}">Call ${esc(site.phone)}</a></div>
+  <div class="cta-actions"><a class="btn btn-gold" href="/contact/">Send an enquiry</a><a class="btn btn-ghost" href="tel:${site.phoneHref}">Call ${esc(site.phone)}</a></div>
 </div></section>`;
   const faqLd = { "@context": "https://schema.org", "@type": "WebSite", name: "404 Stays", url: site.origin };
   return layout({

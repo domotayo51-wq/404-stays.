@@ -99,8 +99,8 @@
     "reviews": [],
     "photos": {
       "source": "local",
-      "hero": "01",
-      "card": "02",
+      "hero": "04",
+      "card": "01",
       "skip": []
     }
   },
