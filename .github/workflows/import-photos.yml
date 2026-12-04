@@ -1,0 +1,32 @@
+name: Import property photography
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-photos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: import-property-photos
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 Pillow==11.2.1
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/import_photos.py
+      - name: Commit optimized public photographs
+        run: |
+          git config user.name "404 Stays Photo Import"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add actual 404 Stays property photography"
+          git pull --rebase
+          git push
