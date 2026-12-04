@@ -391,5 +391,115 @@
     });
   }
 
-  initMenu(); initConsent(); initSearch(); initBookBox(); initGallery(); initEnquiry();
+
+  /* ---------- virtual tour (full screen, room by room) ---------- */
+  function initTour() {
+    var tpl = $("template[data-tour]");
+    if (!tpl) return;
+    var chapters = JSON.parse(tpl.innerHTML), name = tpl.dataset.name || "";
+    if (!chapters.length) return;
+    var flat = [];
+    chapters.forEach(function (c, ci) { c.photos.forEach(function (p, pi) { flat.push({ c: ci, p: pi, src: p.src, small: p.small }); }); });
+    var el, layers, cur = 0, front = 0, timer = null, playing = true, lastFocus, DWELL = 5200;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function build() {
+      el = document.createElement("div");
+      el.className = "tour"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Virtual tour of " + name); el.tabIndex = -1;
+      el.innerHTML =
+        '<div class="tour-top"><div><p class="eyebrow">Virtual tour</p><p class="tour-title">' + name + '</p></div>' +
+        '<div class="tour-top-actions"><a class="btn btn-sm" href="#book" data-tour-reserve>Check dates</a><button type="button" class="tour-x" aria-label="Close tour">✕</button></div></div>' +
+        '<div class="tour-body">' +
+        '<ol class="tour-rail">' + chapters.map(function (c, i) { return '<li><button type="button" data-ch="' + i + '"><span class="tr-n">' + String(i + 1).padStart(2, "0") + '</span><span class="tr-name">' + c.room + '</span></button></li>'; }).join("") + '</ol>' +
+        '<div class="tour-stage"><div class="tour-layer"><img alt=""></div><div class="tour-layer"><img alt=""></div>' +
+        '<button type="button" class="tour-nav tour-prev" aria-label="Previous view">‹</button><button type="button" class="tour-nav tour-next" aria-label="Next view">›</button></div>' +
+        '</div>' +
+        '<div class="tour-foot"><div class="tour-bars"></div><div class="tour-cap" aria-live="polite"><p class="tour-room"></p><p class="tour-text"></p></div>' +
+        '<div class="tour-ctrl"><span class="tour-count"></span><button type="button" class="tour-play" aria-label="Pause tour">❚❚</button></div></div>';
+      document.body.appendChild(el);
+      layers = $$(".tour-layer", el);
+      $(".tour-x", el).onclick = close;
+      $(".tour-prev", el).onclick = function () { go(cur - 1, true); };
+      $(".tour-next", el).onclick = function () { go(cur + 1, true); };
+      $(".tour-play", el).onclick = function () { setPlay(!playing); };
+      $("[data-tour-reserve]", el).onclick = function () { close(); };
+      $$("[data-ch]", el).forEach(function (b) { b.onclick = function () { go(firstOf(Number(b.dataset.ch)), true); }; });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowRight") go(cur + 1, true);
+        else if (e.key === "ArrowLeft") go(cur - 1, true);
+        else if (e.key === " ") { e.preventDefault(); setPlay(!playing); }
+        else if (e.key === "Tab") { var f = $$("button, a", el).filter(function (x) { return x.offsetParent; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      var x0 = null;
+      el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      el.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true); x0 = null; });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (el.classList.contains("open") && playing) schedule(); });
+    }
+    function firstOf(ci) { for (var i = 0; i < flat.length; i++) if (flat[i].c === ci) return i; return 0; }
+    function bars() {
+      var ch = flat[cur].c, list = chapters[ch].photos;
+      $(".tour-bars", el).innerHTML = list.map(function (_, i) { var st = i < flat[cur].p ? " done" : i === flat[cur].p ? " now" : ""; return '<span class="tb' + st + '"><i' + (st === " now" && playing && !reduce ? ' style="animation-duration:' + DWELL + 'ms"' : "") + "></i></span>"; }).join("");
+    }
+    function render(user) {
+      var f = flat[cur], c = chapters[f.c];
+      var next = layers[1 - front], img = $("img", next);
+      img.src = window.innerWidth < 700 ? f.small : f.src;
+      img.alt = name + ", " + c.room;
+      next.className = "tour-layer show" + (reduce ? "" : (cur % 2 ? " kb-a" : " kb-b"));
+      layers[front].className = "tour-layer";
+      front = 1 - front;
+      $(".tour-room", el).textContent = c.room;
+      $(".tour-text", el).textContent = c.caption;
+      $(".tour-count", el).textContent = String(f.c + 1).padStart(2, "0") + " / " + String(chapters.length).padStart(2, "0");
+      $$("[data-ch]", el).forEach(function (b) { var on = Number(b.dataset.ch) === f.c; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+      var active = $("[data-ch].on", el); if (active && active.scrollIntoView && user) active.scrollIntoView({ block: "nearest", inline: "center" });
+      bars();
+      var pre = flat[(cur + 1) % flat.length]; var im = new Image(); im.src = window.innerWidth < 700 ? pre.small : pre.src;
+      if (playing) schedule();
+    }
+    function go(i, user) { cur = (i + flat.length) % flat.length; render(user); }
+    function schedule() { stop(); timer = setTimeout(function () { go(cur + 1); }, DWELL); }
+    function stop() { if (timer) clearTimeout(timer); timer = null; }
+    function setPlay(v) { playing = v; var b = $(".tour-play", el); b.textContent = v ? "❚❚" : "▶"; b.setAttribute("aria-label", v ? "Pause tour" : "Play tour"); if (v) schedule(); else stop(); bars(); }
+    function open(ci) {
+      if (!el) build();
+      lastFocus = document.activeElement;
+      el.classList.add("open"); document.documentElement.classList.add("tour-on");
+      playing = !reduce; setPlay(playing);
+      go(firstOf(ci || 0), true);
+      setTimeout(function () { el.focus(); }, 30);
+      track("view_item", { item_id: $("[data-book-box]") ? $("[data-book-box]").dataset.bookBox : "", content_type: "virtual_tour" });
+    }
+    function close() { stop(); if (!el) return; el.classList.remove("open"); document.documentElement.classList.remove("tour-on"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+    $$("[data-tour-open]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); open(Number(b.dataset.tourOpen)); }); });
+    if (location.hash === "#tour") setTimeout(function () { open(0); }, 250);
+  }
+
+  /* ---------- homepage inline tour ---------- */
+  function initInlineTour() {
+    var box = $("[data-inline-tour]");
+    if (!box) return;
+    var slides = $$("[data-it-slide]", box), tabs = $$("[data-it-tab]", box), i = 0, t = null, user = false, seen = false;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+      tabs.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); if (k === i && user && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center" }); });
+    }
+    function loop() { clearInterval(t); if (!user && seen) t = setInterval(function () { show(i + 1); }, 4500); }
+    tabs.forEach(function (b, k) { b.addEventListener("click", function () { user = true; clearInterval(t); show(k); }); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; if (seen) loop(); else clearInterval(t); }, { threshold: .35 }).observe(box);
+  }
+
+  /* ---------- quiet motion: reveal on scroll, header state ---------- */
+  function initMotion() {
+    var h = $("[data-header]");
+    if (h) { var f = function () { h.classList.toggle("scrolled", window.scrollY > 10); }; f(); window.addEventListener("scroll", f, { passive: true }); }
+    if (!("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var items = $$(".section-head, .card, .pillars > div, .quote, .chapter, .split-copy, .faq details, .p-facts, .inline-tour");
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (x, k) { if (x.getBoundingClientRect().top > window.innerHeight) { x.classList.add("reveal"); x.style.transitionDelay = (k % 3) * 70 + "ms"; io.observe(x); } });
+  }
+
+  initMenu(); initConsent(); initSearch(); initBookBox(); initGallery(); initEnquiry(); initTour(); initInlineTour(); initMotion();
 })();

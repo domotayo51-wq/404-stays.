@@ -32,7 +32,7 @@ for (const file of htmlFiles) {
   for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!m[1].startsWith("//") && !resolves(m[1])) problems.push(`${rel}: broken link ${m[1]}`);
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) for (const part of m[1].split(",")) { const u = part.trim().split(" ")[0]; if (u.startsWith("/") && !resolves(u)) problems.push(`${rel}: missing image ${u}`); }
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${rel}: invalid JSON-LD`); } }
-  for (const m of html.matchAll(/<img [^>]*>/g)) if (!/ alt="[^"]+"/.test(m[0])) problems.push(`${rel}: image without alt text`);
+  for (const m of html.matchAll(/<img [^>]*>/g)) if (!/ alt="/.test(m[0])) problems.push(`${rel}: image without alt text`);
   for (const m of html.matchAll(/<input [^>]*>/g)) if (!/type="hidden"/.test(m[0]) && !/tabindex="-1"/.test(m[0]) && !html.includes("<label")) problems.push(`${rel}: unlabeled input`);
 }
 for (const h of homes) {

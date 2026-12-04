@@ -39,6 +39,19 @@ function pick(h, key) {
   const chosen = h.photos?.[key] && list.find((p) => p.n === h.photos[key]);
   return chosen ?? list.find((p) => p.landscape) ?? list[0] ?? null;
 }
+/** Room-by-room tour chapters, from data/properties.json "tour". */
+function tourData(h) {
+  const byN = Object.fromEntries(gallery(h).map((p) => [p.n, p]));
+  return (h.tour ?? []).map((c) => ({
+    room: c.room,
+    caption: c.caption,
+    photos: c.photos.map((n) => byN[n]).filter(Boolean).map((p) => ({ src: p.src, small: p.small, w: p.w, h: p.h })),
+  })).filter((c) => c.photos.length);
+}
+function tourButton(h, label = "Virtual tour", cls = "btn btn-ghost") {
+  return `<a class="${cls}" href="/stays/${h.slug}/#tour" data-tour-link="${h.slug}">${label}</a>`;
+}
+
 function img(p, alt, { sizes = "100vw", eager = false, cls = "" } = {}) {
   if (!p) return `<div class="ph-empty ${cls}" aria-hidden="true"></div>`;
   return `<img class="${cls}" src="${p.src}" srcset="${p.small} 800w, ${p.src} ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -165,6 +178,7 @@ function card(h, { sizes = "(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 1
       <a class="btn" href="${h.bookingSite}/" data-book="${h.slug}" rel="noopener">Book direct</a>
       <a class="btn btn-ghost" href="/stays/${h.slug}/" data-carry>View home</a>
     </div>
+    ${h.tour?.length ? `<a class="tour-link" href="/stays/${h.slug}/#tour">Take the virtual tour <span aria-hidden="true">→</span></a>` : ""}
   </div>
 </article>`;
 }
@@ -265,6 +279,22 @@ function homePage() {
   </div>
 </section>
 
+${(() => {
+  const th = homeBy(site.heroHome ?? "woodlands-retreat"); const t = tourData(th);
+  if (!t.length) return "";
+  return `<section class="step-inside" aria-labelledby="inside-h">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Step inside</p><h2 id="inside-h">Tour ${esc(th.name)} from here.</h2></div>
+    <p class="muted">Move room by room through the house, then explore every residence the same way.</p></div>
+    <div class="inline-tour" data-inline-tour>
+      <div class="it-stage">${t.map((c, i) => `<figure class="it-slide${i === 0 ? " on" : ""}" data-it-slide="${i}"><img src="${c.photos[0].src}" srcset="${c.photos[0].small} 800w, ${c.photos[0].src} ${c.photos[0].w}w" sizes="(min-width: 1240px) 1160px, 100vw" alt="${esc(th.name)}, ${esc(c.room)}" ${i === 0 ? "" : 'loading="lazy"'} width="${c.photos[0].w}" height="${c.photos[0].h}"><figcaption><span class="it-num">${String(i + 1).padStart(2, "0")} / ${String(t.length).padStart(2, "0")}</span><strong>${esc(c.room)}</strong><span>${esc(c.caption)}</span></figcaption></figure>`).join("")}</div>
+      <div class="it-tabs" role="tablist" aria-label="Rooms">${t.map((c, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-it-tab="${i}">${esc(c.room)}</button>`).join("")}</div>
+      <div class="it-actions"><a class="btn" href="/stays/${th.slug}/#tour">Enter the full tour</a><a class="btn btn-ghost" href="/stays/${th.slug}/">View the home</a></div>
+    </div>
+  </div>
+</section>`;
+})()}
+
 <section class="split dark">
   <div class="split-media">${img(pick(homeBy("lithonia-family-home"), "card"), "A furnished bedroom at Lithonia Family Home", { sizes: "(min-width: 900px) 50vw, 100vw" })}</div>
   <div class="split-copy">
@@ -329,16 +359,23 @@ ${faqBlock([
 function propertyPage(h) {
   const list = gallery(h);
   const hero = pick(h, "hero");
-  const rest = list.filter((p) => !hero || p.n !== hero.n);
+  const tourOrder = (h.tour ?? []).flatMap((c) => c.photos);
+  const rank = (p) => { const i = tourOrder.indexOf(p.n); return i < 0 ? 999 : i; };
+  const rest = list.filter((p) => !hero || p.n !== hero.n).sort((a, b) => rank(a) - rank(b));
   const ordered = [hero, ...rest].filter(Boolean);
+  const tour = tourData(h);
   const others = homes.filter((o) => o.slug !== h.slug).sort((a, b) => (b.area === h.area) - (a.area === h.area)).slice(0, 3);
   const mapQ = encodeURIComponent(`${h.area}, Atlanta, GA`);
   const body = `
 <section class="p-hero">
   <div class="p-gallery" data-gallery="${h.slug}">
     ${ordered.slice(0, 5).map((p, i) => `<button type="button" class="p-tile p-tile-${i}" data-open="${i}" aria-label="Open photo ${i + 1} of ${ordered.length}">${img(p, `${h.name}, photo ${i + 1}`, { eager: i === 0, sizes: i === 0 ? "(min-width: 900px) 60vw, 100vw" : "(min-width: 900px) 20vw, 50vw" })}</button>`).join("")}
-    ${ordered.length > 1 ? `<button type="button" class="btn btn-sm btn-light all-photos" data-open="0">View all ${ordered.length} photos</button>` : ""}
+    <div class="p-hero-actions">
+      ${tour.length ? `<button type="button" class="btn btn-sm btn-gold" data-tour-open="0">Start the virtual tour</button>` : ""}
+      ${ordered.length > 1 ? `<button type="button" class="btn btn-sm btn-light" data-open="0">View all ${ordered.length} photos</button>` : ""}
+    </div>
   </div>
+  <template data-tour data-name="${esc(h.name)}" data-reserve="#book">${JSON.stringify(tour)}</template>
   <template data-photos>${JSON.stringify(ordered.map((p, i) => ({ src: p.src, small: p.small, w: p.w, h: p.h, alt: `${h.name}, photo ${i + 1}` })))}</template>
 </section>
 
@@ -355,6 +392,17 @@ function propertyPage(h) {
       ${h.rating ? `<li><strong>${h.rating.value.toFixed(1)} ★</strong> ${h.rating.count} reviews</li>` : ""}
     </ul>
     <div class="prose">${h.intro.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+
+    ${tour.length ? `<section class="tour-chapters" id="tour" aria-labelledby="tour-h">
+      <div class="tour-head"><div><p class="eyebrow">Virtual tour</p><h2 id="tour-h" class="h3">Walk through ${esc(h.name)}</h2></div>
+      <button type="button" class="btn btn-sm" data-tour-open="0">Start tour</button></div>
+      <div class="chapter-grid">${tour.map((c, i) => `<button type="button" class="chapter" data-tour-open="${i}">
+        <span class="chapter-img"><img src="${c.photos[0].small}" alt="" loading="lazy" decoding="async" width="${c.photos[0].w}" height="${c.photos[0].h}"></span>
+        <span class="chapter-num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="chapter-name">${esc(c.room)}</span>
+        <span class="chapter-count">${c.photos.length} ${c.photos.length === 1 ? "view" : "views"}</span>
+      </button>`).join("")}</div>
+    </section>` : ""}
 
     <h2 class="h3">What this home offers</h2>
     <ul class="amenities">${h.amenities.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>

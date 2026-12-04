@@ -102,7 +102,68 @@
       "hero": "04",
       "card": "01",
       "skip": []
-    }
+    },
+    "tour": [
+      {
+        "room": "Arrival",
+        "caption": "A private drive among mature trees, minutes from the Westside.",
+        "photos": [
+          "01",
+          "05"
+        ]
+      },
+      {
+        "room": "The deck",
+        "caption": "Wraparound decking looking straight into the woods.",
+        "photos": [
+          "04",
+          "17"
+        ]
+      },
+      {
+        "room": "Living room",
+        "caption": "Vaulted ceilings, a stacked-stone fireplace wall and a deep sofa.",
+        "photos": [
+          "03",
+          "02"
+        ]
+      },
+      {
+        "room": "Kitchen",
+        "caption": "An open kitchen with a long island for everyone to gather.",
+        "photos": [
+          "06"
+        ]
+      },
+      {
+        "room": "Primary suite",
+        "caption": "A king bed under high clerestory windows, with its own marble bathroom.",
+        "photos": [
+          "07",
+          "09",
+          "08"
+        ]
+      },
+      {
+        "room": "Bedrooms",
+        "caption": "Calm, light bedrooms with fresh white linen.",
+        "photos": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "16"
+        ]
+      },
+      {
+        "room": "Bathroom",
+        "caption": "A second full bathroom with a marble-tiled bath.",
+        "photos": [
+          "14"
+        ]
+      }
+    ]
   },
   {
     "slug": "lithonia-family-home",
@@ -196,10 +257,74 @@
     "rating": null,
     "reviews": [],
     "photos": {
-      "hero": null,
-      "card": null,
+      "hero": "10",
+      "card": "10",
       "skip": []
-    }
+    },
+    "tour": [
+      {
+        "room": "Arrival",
+        "caption": "A two-car driveway and a quiet, green street.",
+        "photos": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "room": "Living room",
+        "caption": "A bright family room with a fireplace and dining for the whole group.",
+        "photos": [
+          "01",
+          "07"
+        ]
+      },
+      {
+        "room": "Kitchen",
+        "caption": "A full kitchen ready for big family meals.",
+        "photos": [
+          "04"
+        ]
+      },
+      {
+        "room": "Downstairs suite",
+        "caption": "A spacious bedroom suite with its own bathroom.",
+        "photos": [
+          "02",
+          "05"
+        ]
+      },
+      {
+        "room": "Bedrooms",
+        "caption": "Comfortable, light-filled bedrooms.",
+        "photos": [
+          "03",
+          "08"
+        ]
+      },
+      {
+        "room": "Bathrooms",
+        "caption": "Three full bathrooms, so mornings run smoothly.",
+        "photos": [
+          "06",
+          "09"
+        ]
+      },
+      {
+        "room": "Games room",
+        "caption": "The converted garage, with a full-size pool table.",
+        "photos": [
+          "13",
+          "14"
+        ]
+      },
+      {
+        "room": "The deck",
+        "caption": "A raised deck over the back garden.",
+        "photos": [
+          "12"
+        ]
+      }
+    ]
   },
   {
     "slug": "piedmont-park-place",
@@ -326,10 +451,87 @@
       }
     ],
     "photos": {
-      "hero": null,
-      "card": null,
+      "hero": "01",
+      "card": "01",
       "skip": []
-    }
+    },
+    "tour": [
+      {
+        "room": "Arrival",
+        "caption": "A private entrance on a quiet Midtown street.",
+        "photos": [
+          "18",
+          "08"
+        ]
+      },
+      {
+        "room": "Living room",
+        "caption": "Warm wood floors, a classic fireplace and a sofa bed.",
+        "photos": [
+          "01",
+          "02",
+          "03",
+          "05"
+        ]
+      },
+      {
+        "room": "Dining",
+        "caption": "A dining table by the window for meals or work.",
+        "photos": [
+          "06",
+          "07"
+        ]
+      },
+      {
+        "room": "Kitchen",
+        "caption": "A fully equipped kitchen for real cooking.",
+        "photos": [
+          "04",
+          "09",
+          "10"
+        ]
+      },
+      {
+        "room": "Bedroom",
+        "caption": "A calm bedroom with crisp white linen.",
+        "photos": [
+          "11",
+          "12",
+          "13"
+        ]
+      },
+      {
+        "room": "Bathroom",
+        "caption": "A bright bathroom with a full bath.",
+        "photos": [
+          "14",
+          "15",
+          "16"
+        ]
+      },
+      {
+        "room": "Laundry",
+        "caption": "Washer and dryer in the apartment.",
+        "photos": [
+          "17"
+        ]
+      },
+      {
+        "room": "The neighbourhood",
+        "caption": "Piedmont Park, the BeltLine and Midtown, all on foot.",
+        "photos": [
+          "19",
+          "20",
+          "21",
+          "23",
+          "25",
+          "24",
+          "26",
+          "27",
+          "22"
+        ]
+      }
+    ]
   },
   {
     "slug": "midtown-park-suite",
@@ -455,9 +657,81 @@
       }
     ],
     "photos": {
-      "hero": null,
-      "card": null,
+      "hero": "01",
+      "card": "01",
       "skip": []
-    }
+    },
+    "tour": [
+      {
+        "room": "Arrival",
+        "caption": "Your own front door, and free parking for one car.",
+        "photos": [
+          "18",
+          "17",
+          "19"
+        ]
+      },
+      {
+        "room": "Living room",
+        "caption": "A sunlit living room with windows on three sides.",
+        "photos": [
+          "01",
+          "02",
+          "03",
+          "04"
+        ]
+      },
+      {
+        "room": "Kitchen",
+        "caption": "A full kitchen with everything for longer stays.",
+        "photos": [
+          "06",
+          "07",
+          "08",
+          "09"
+        ]
+      },
+      {
+        "room": "Bedroom",
+        "caption": "A peaceful bedroom with a classic mantel and plenty of light.",
+        "photos": [
+          "13",
+          "14",
+          "15",
+          "16"
+        ]
+      },
+      {
+        "room": "Bathroom",
+        "caption": "A fresh bathroom with a tiled walk-in shower.",
+        "photos": [
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "room": "Hallway & laundry",
+        "caption": "A washer in the apartment for longer stays.",
+        "photos": [
+          "05"
+        ]
+      },
+      {
+        "room": "The neighbourhood",
+        "caption": "Midtown on your doorstep: the park, the BeltLine and the arts district.",
+        "photos": [
+          "20",
+          "21",
+          "22",
+          "23",
+          "25",
+          "24",
+          "26",
+          "27",
+          "28"
+        ]
+      }
+    ]
   }
 ]
