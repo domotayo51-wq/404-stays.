@@ -613,6 +613,23 @@ const redirects = [
   ["/extended-stays.html", "/extended-stays/"],
   ["/film-housing.html", "/film-production-housing/"],
   ["/stays", "/#stays"],
+  // Pages from the old booking-engine version of 404stays.com.
+  ["/stays/moores-mill-house", "/stays/woodlands-retreat/"],
+  ["/stays/modern-midtown-flat-piedmont-park", "/stays/piedmont-park-place/"],
+  ["/stays/midtown-1br-piedmont-park-free-parking", "/stays/midtown-park-suite/"],
+  ["/corporate", "/corporate-housing/"],
+  ["/insurance-relocations", "/insurance-housing/"],
+  ["/contractors", "/contractor-housing/"],
+  ["/groups", "/corporate-housing/"],
+  ["/long-term-lets", "/monthly-furnished-rentals/"],
+  ["/long-term-lets/*", "/monthly-furnished-rentals/"],
+  ["/guides", "/"],
+  ["/guides/*", "/"],
+  ["/locations/*", "/#stays"],
+  ["/faq", "/#faq-h"],
+  ["/cancellation-policy", "/booking-policies/"],
+  ["/terms", "/booking-policies/"],
+  ["/privacy-policy", "/privacy/"],
 ];
 write("_redirects", redirects.map(([from, to]) => `${from} ${to} 301`).join("\n") + "\n");
 write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n/photos/*\n  Cache-Control: public, max-age=2592000\n/assets/*\n  Cache-Control: public, max-age=3600\n`);

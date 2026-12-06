@@ -83,11 +83,52 @@ async function handleEnquiry(request, env) {
   return json({ ok: true, id: e.row.id });
 }
 
+// The booking engine (Lovable "404 Stays Direct") used to own 404stays.com.
+// Links it has already sent out, and links it still generates, point at
+// 404stays.com: admin, one-tap approve (/r/...), checkout (/book/...),
+// balance payments, stay upgrades, password resets, the iCal feeds the
+// channels pull, Stripe webhooks and the business pages used in outreach.
+// Those paths are passed through to the engine untouched, so moving the
+// domain to this site breaks none of them.
+export const ENGINE_ORIGIN = "https://stays-404.lovable.app";
+const ENGINE_PREFIXES = [
+  "/admin", "/r/", "/request-action", "/reset-password",
+  "/book/", "/booking/", "/upgrade/", "/upgrade-confirmed",
+  "/business", "/lovable/", "/_serverFn", "/_server",
+];
+const OWN_API = new Set(["/api/enquiry", "/api/health"]);
+
+export function isEnginePath(pathname) {
+  if (pathname === "/book") return true;
+  if (pathname.startsWith("/api/") && !OWN_API.has(pathname)) return true;
+  return ENGINE_PREFIXES.some((p) => pathname === p.replace(/\/$/, "") || pathname.startsWith(p.endsWith("/") ? p : p + "/") || pathname === p);
+}
+
+export async function toEngine(request) {
+  const url = new URL(request.url);
+  const target = new URL(url.pathname + url.search, ENGINE_ORIGIN);
+  const headers = new Headers(request.headers);
+  headers.set("X-Forwarded-Host", url.host);
+  headers.delete("host");
+  const init = { method: request.method, headers, redirect: "manual" };
+  if (!["GET", "HEAD"].includes(request.method)) init.body = await request.arrayBuffer();
+  const res = await fetch(target, init);
+  const out = new Response(res.body, res);
+  // Keep visitors on 404stays.com if the engine redirects to its own host.
+  const loc = out.headers.get("location");
+  if (loc && loc.startsWith(ENGINE_ORIGIN)) out.headers.set("location", url.origin + loc.slice(ENGINE_ORIGIN.length));
+  return out;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/enquiry") return handleEnquiry(request, env);
     if (url.pathname === "/api/health") return json({ ok: true, crm: Boolean(env.STAYS_CRM_KEY) });
-    return env.ASSETS.fetch(request);
+    if (isEnginePath(url.pathname)) return toEngine(request);
+    const res = await env.ASSETS.fetch(request);
+    // The engine's own scripts and styles live under /assets/ too, with hashed names.
+    if (res.status === 404 && url.pathname.startsWith("/assets/")) return toEngine(request);
+    return res;
   },
 };
