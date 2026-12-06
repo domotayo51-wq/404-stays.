@@ -7,6 +7,7 @@ Static, data-driven site for 404 Stays, served by Cloudflare Workers (static ass
 - **Pages** are generated into `public/` by `scripts/build.mjs` from `data/`.
 - **Bookings** are not taken here. "Reserve" hands the guest's dates and guest count to the live booking engine (the Lovable "404 Stays Direct" app) on each property's own domain, e.g. `https://woodlandsretreatatl.com/book?checkIn=…&checkOut=…&guests=…`. That engine owns availability, iCal sync, pricing, Stripe payments, confirmation emails and booking records, so there is one booking database and no double-booking risk.
 - **Live availability and prices** on this site are read in the browser from the engine's public, read-only API (blocked dates, rates, price overrides, direct discount). The quote logic in `src/app.js` mirrors the engine's `computeQuote`.
+- **Booking-engine paths** (`/admin`, `/r/…`, `/book…`, `/booking/…`, `/upgrade…`, `/reset-password`, `/business…`, `/api/public/…` incl. iCal feeds and the Stripe webhook, and engine `/assets/…`) are passed through by the Worker to `stays-404.lovable.app`, so 404stays.com can point here without breaking links the engine sends. Old engine page URLs 301 to the new pages (`scripts/build.mjs`).
 - **Enquiries** post to `/api/enquiry` (`worker/index.js`), which saves them in the engine's `enquiries` table and forwards them to the 404 CRM (`404luxemanagement.com/api/public/stays-enquiry`) when the `STAYS_CRM_KEY` Worker secret is set.
 
 ## Add a new home
