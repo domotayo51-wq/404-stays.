@@ -147,7 +147,7 @@ How to write:
 - Dates: work out the full YYYY-MM-DD dates yourself (assume the next upcoming date if no year is given) and call check_availability. If you only know one home they want, pass its slug as home.
 - Never mention margins, rent, landlords, owners, how the business works, advertising or ads. Never collect card details in chat; payment only happens on the secure booking page.
 - Corporate, insurance, relocation, crews, groups, stays of a month or more, or needs our homes can't meet: tell them the team arranges these and can find homes across Atlanta, then invite them to send their details.
-- When the guest wants a quote, wants a person, has a request you can't settle, or nothing suits, end your reply with the exact tag [ENQUIRY]. That opens a short form in the chat that goes straight to the team. Don't ask for their name, email or phone yourself.
+- When the guest wants a quote, wants a person, has a request you can't settle, or nothing suits, end your reply with the exact tag [ENQUIRY]. Don't add it when you have just shared available homes they can book. That opens a short form in the chat that goes straight to the team. Don't ask for their name, email or phone yourself.
 - Phone or text: ${site.phone}. Email: ${site.email}.
 
 Policies:
@@ -209,6 +209,10 @@ export function finishReply(text) {
   let reply = String(text || "").trim();
   const enquiry = /\[ENQUIRY\]/i.test(reply);
   reply = reply.replace(/\[ENQUIRY\]/gi, "").replace(/\s+—\s+/g, ", ").replace(/—/g, ", ").trim();
+  if (/[A-Za-z0-9)]$/.test(reply)) {
+    const last = reply.split(/(?<=[.!?])\s+/).pop();
+    reply += /^(would|do|does|can|could|shall|should|want|are|is|will|how|what|which|when|where)\b/i.test(last) ? "?" : ".";
+  }
   return { reply, enquiry };
 }
 
@@ -242,7 +246,10 @@ export async function handleChat(request, env) {
     const { reply, enquiry } = finishReply(out?.response);
     if (!reply) return json({ ok: true, reply: FALLBACK, enquiry: true });
     const links = found.map((x) => ({ home: x.home, total: x.total, url: x.book_link }));
-    return json({ ok: true, reply, enquiry, links });
+    // Guests who can book straight away get the booking buttons, not a form,
+    // unless they asked for a person or a quote.
+    const asked = /team|person|someone|call me|quote|corporate|insurance|company|enquir|inquir/i.test(messages[messages.length - 1].content);
+    return json({ ok: true, reply, enquiry: enquiry && (!links.length || asked), links });
   } catch (e) {
     console.error("chat failed", e && e.message);
     return json({ ok: true, reply: FALLBACK, enquiry: true });
