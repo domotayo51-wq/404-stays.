@@ -7,6 +7,15 @@
   window.__staysChat = true;
 
   var KEY = "stays-chat-v1";
+  // Works on 404stays.com and, embedded by script tag, on the booking-engine
+  // and property sites: API calls go to wherever this script was loaded from.
+  var me = document.currentScript && document.currentScript.src;
+  var API = me ? new URL(me).origin : "";
+  // Styles are inlined by scripts/build.mjs so the widget looks the same on any site.
+  var CSS = "/*CHAT_CSS*/";
+  if (CSS.indexOf("cc-") !== -1 && !document.getElementById("cc-style")) {
+    var st = document.createElement("style"); st.id = "cc-style"; st.textContent = CSS; document.head.appendChild(st);
+  }
   var PHONE = "(404) 224-9254";
   var GREETING = "Hi, welcome to 404 Stays. I can check dates and prices, help you pick a home, or pass your details to the team. What brings you to Atlanta?";
   var CHIPS = [
@@ -154,7 +163,7 @@
       [["stay", "Personal stay"], ["corporate", "Corporate"], ["insurance", "Insurance"], ["group", "Group"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === type ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") +
       "</select></label></div>" +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<label class="cc-check"><input type="checkbox" name="consent"> <span>I agree to be contacted about this enquiry by phone, text or email. See our <a href="/privacy/">privacy policy</a>.</span></label>' +
+      '<label class="cc-check"><input type="checkbox" name="consent"> <span>I agree to be contacted about this enquiry by phone, text or email. See our <a href="https://404stays.com/privacy/">privacy policy</a>.</span></label>' +
       '<p class="cc-err" role="alert" hidden></p>' +
       '<button type="submit" class="cc-send">Send to the team</button>';
     var err = f.querySelector(".cc-err");
@@ -172,7 +181,7 @@
       var btn = f.querySelector(".cc-send");
       btn.disabled = true; btn.textContent = "Sending...";
       err.hidden = true;
-      fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+      fetch(API + "/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }); })
         .then(function (res) {
           if (!res.ok) throw new Error(res.j && res.j.error || "Something went wrong.");
@@ -203,7 +212,7 @@
     typing.innerHTML = "<span></span><span></span><span></span>";
     log.appendChild(typing); scroll();
     if (state.messages.filter(function (m) { return m.role === "user"; }).length === 1) track("chat_start", { page: location.pathname });
-    fetch("/api/chat", {
+    fetch(API + "/api/chat", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ page: location.pathname, messages: state.messages.map(function (m) { return { role: m.role, content: m.content }; }) })
     })

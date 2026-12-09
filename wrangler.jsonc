@@ -13,5 +13,7 @@
   },
   // Workers AI runs the concierge chat (/api/chat). Billed to the Cloudflare account, no API key.
   "ai": { "binding": "AI" },
+  // Private settings (e.g. the CRM key) live in D1, not in this public repo.
+  "d1_databases": [{ "binding": "CONFIG", "database_name": "404-stays-config", "database_id": "b1952eee-7704-46e9-8330-21ff9a92e14e" }],
   "observability": { "enabled": true }
 }

@@ -51,6 +51,36 @@ export function toEnquiry(input) {
   };
 }
 
+// The CRM key comes from the Worker secret if set, otherwise from the private
+// D1 config table (binding CONFIG), so it never sits in this public repo.
+let crmKeyCache = null;
+export async function crmKey(env) {
+  if (env.STAYS_CRM_KEY) return env.STAYS_CRM_KEY;
+  if (crmKeyCache && crmKeyCache.at > Date.now() - 300000) return crmKeyCache.value;
+  let value = "";
+  try {
+    const row = env.CONFIG ? await env.CONFIG.prepare("SELECT value FROM config WHERE key = 'STAYS_CRM_KEY'").first() : null;
+    value = row ? row.value : "";
+  } catch (e) { console.error("config read failed", e && e.message); }
+  crmKeyCache = { value, at: Date.now() };
+  return value;
+}
+
+// The chat widget also runs on the booking-engine sites (404stays.com today,
+// and each property's own domain), which call this Worker cross-origin.
+const CHAT_ORIGINS = /^https:\/\/((www\.)?(404stays\.com|woodlandsretreatatl\.com|lithoniafamilyhome\.com|piedmontparkplace\.com|midtownparksuite\.com)|[a-z0-9-]+\.lovable\.app|404-stays\.domotayo51\.workers\.dev)$/;
+export function cors(request, res) {
+  const origin = request.headers.get("origin") || "";
+  if (!CHAT_ORIGINS.test(origin)) return res;
+  const out = new Response(res.body, res);
+  out.headers.set("Access-Control-Allow-Origin", origin);
+  out.headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  out.headers.set("Access-Control-Allow-Headers", "Content-Type");
+  out.headers.set("Access-Control-Max-Age", "86400");
+  out.headers.append("Vary", "Origin");
+  return out;
+}
+
 async function handleEnquiry(request, env) {
   if (request.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
   if (!(request.headers.get("content-type") || "").includes("application/json")) return json({ ok: false, error: "Bad request" }, 400);
@@ -68,11 +98,12 @@ async function handleEnquiry(request, env) {
     return json({ ok: false, error: "We couldn't save your enquiry." }, 502);
   }
   let crm = "skipped";
-  if (env.STAYS_CRM_KEY) {
+  const key = await crmKey(env);
+  if (key) {
     try {
       const r = await fetch(CRM_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-404-key": env.STAYS_CRM_KEY },
+        headers: { "Content-Type": "application/json", "x-404-key": key },
         body: JSON.stringify({ enquiry_id: e.row.id, name: e.row.name, email: e.row.email, phone: e.row.phone, enquiry_type: e.row.enquiry_type, dates: e.row.dates, guests: e.row.guests, message: e.row.message }),
         signal: AbortSignal.timeout(8000),
       });
@@ -125,9 +156,10 @@ export async function toEngine(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/enquiry") return handleEnquiry(request, env);
-    if (url.pathname === "/api/chat") return handleChat(request, env);
-    if (url.pathname === "/api/health") return json({ ok: true, crm: Boolean(env.STAYS_CRM_KEY), chat: Boolean(env.AI) });
+    if ((url.pathname === "/api/enquiry" || url.pathname === "/api/chat") && request.method === "OPTIONS") return cors(request, new Response(null, { status: 204 }));
+    if (url.pathname === "/api/enquiry") return cors(request, await handleEnquiry(request, env));
+    if (url.pathname === "/api/chat") return cors(request, await handleChat(request, env));
+    if (url.pathname === "/api/health") return json({ ok: true, crm: Boolean(await crmKey(env)), chat: Boolean(env.AI) });
     if (isEnginePath(url.pathname)) return toEngine(request);
     const res = await env.ASSETS.fetch(request);
     // The engine's own scripts and styles live under /assets/ too, with hashed names.

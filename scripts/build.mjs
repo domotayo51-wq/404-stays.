@@ -600,7 +600,16 @@ write("404.html", notFoundPage());
 mkdirSync(join(PUB, "assets"), { recursive: true });
 copyFileSync(join(ROOT, "src/styles.css"), join(PUB, "assets/styles.css"));
 copyFileSync(join(ROOT, "src/app.js"), join(PUB, "assets/app.js"));
-copyFileSync(join(ROOT, "src/chat.js"), join(PUB, "assets/chat.js"));
+{
+  // The chat widget carries its own styles (with the brand colours filled in)
+  // so it can be embedded on the booking-engine and property sites too.
+  const css = readFileSync(join(ROOT, "src/styles.css"), "utf8");
+  const vars = Object.fromEntries([...css.matchAll(/--([a-z0-9-]+):([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  const chatCss = css.slice(css.indexOf("/* concierge chat")).replace(/var\(--([a-z0-9-]+)\)/g, (m, k) => vars[k] ?? m)
+    .replace(/\n\s*/g, "").replace(/\/\*[^*]*\*\//g, "");
+  const scoped = `.cc-panel,.cc-launch,.cc-tease{font-family:${vars.sans};box-sizing:border-box}.cc-panel *,.cc-panel *::before,.cc-panel *::after{box-sizing:border-box}.cc-panel p{margin:0}.cc-panel .sr,.cc-panel .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}` + chatCss;
+  writeFileSync(join(PUB, "assets/chat.js"), readFileSync(join(ROOT, "src/chat.js"), "utf8").replace('"/*CHAT_CSS*/"', JSON.stringify(scoped)));
+}
 copyFileSync(join(ROOT, "src/favicon.svg"), join(PUB, "favicon.svg"));
 
 const indexable = pages.filter((p) => !p.noindex);
