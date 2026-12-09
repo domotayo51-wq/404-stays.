@@ -11,5 +11,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/admin", "/admin/*", "/r/*", "/request-action", "/reset-password", "/book", "/book/*", "/booking/*", "/upgrade/*", "/upgrade-confirmed", "/business", "/business/*", "/lovable/*", "/_serverFn/*", "/_server/*", "/assets/*"]
   },
+  // Workers AI runs the concierge chat (/api/chat). Billed to the Cloudflare account, no API key.
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }

@@ -96,6 +96,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="stylesheet" href="/assets/styles.css">
 <script>window.SITE=${JSON.stringify({ engine: site.engine, minNights: site.minNights, directDiscountPercent: site.directDiscountPercent, analytics: site.analytics, homes: Object.fromEntries(homes.map((h) => [h.slug, { propertyId: h.engine.propertyId, bookingSite: h.bookingSite }])) })};</script>
 <script src="/assets/app.js" defer></script>
+<script src="/assets/chat.js" defer></script>
 ${ld}
 </head>
 <body class="${bodyClass}">
@@ -599,6 +600,7 @@ write("404.html", notFoundPage());
 mkdirSync(join(PUB, "assets"), { recursive: true });
 copyFileSync(join(ROOT, "src/styles.css"), join(PUB, "assets/styles.css"));
 copyFileSync(join(ROOT, "src/app.js"), join(PUB, "assets/app.js"));
+copyFileSync(join(ROOT, "src/chat.js"), join(PUB, "assets/chat.js"));
 copyFileSync(join(ROOT, "src/favicon.svg"), join(PUB, "favicon.svg"));
 
 const indexable = pages.filter((p) => !p.noindex);

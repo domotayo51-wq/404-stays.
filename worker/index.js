@@ -1,4 +1,6 @@
-// 404 Stays Worker: serves the static site and receives enquiries.
+import { handleChat } from "./chat.js";
+
+// 404 Stays Worker: serves the static site, receives enquiries and runs the concierge chat.
 // Enquiries are saved to the same reservations database the booking engine
 // uses (its public enquiries table), then forwarded to the 404 CRM, which
 // alerts the team. Set the CRM key once with:  npx wrangler secret put STAYS_CRM_KEY
@@ -96,7 +98,7 @@ const ENGINE_PREFIXES = [
   "/book/", "/booking/", "/upgrade/", "/upgrade-confirmed",
   "/business", "/lovable/", "/_serverFn", "/_server",
 ];
-const OWN_API = new Set(["/api/enquiry", "/api/health"]);
+const OWN_API = new Set(["/api/enquiry", "/api/chat", "/api/health"]);
 
 export function isEnginePath(pathname) {
   if (pathname === "/book") return true;
@@ -124,7 +126,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/enquiry") return handleEnquiry(request, env);
-    if (url.pathname === "/api/health") return json({ ok: true, crm: Boolean(env.STAYS_CRM_KEY) });
+    if (url.pathname === "/api/chat") return handleChat(request, env);
+    if (url.pathname === "/api/health") return json({ ok: true, crm: Boolean(env.STAYS_CRM_KEY), chat: Boolean(env.AI) });
     if (isEnginePath(url.pathname)) return toEngine(request);
     const res = await env.ASSETS.fetch(request);
     // The engine's own scripts and styles live under /assets/ too, with hashed names.
