@@ -324,7 +324,7 @@
           })
           .catch(function (err) {
             btn.disabled = false; msg.classList.add("err");
-            var body = encodeURIComponent("Name: " + data.name + "\nCompany: " + data.company + "\nPhone: " + data.phone + "\nDates: " + data.start + " to " + data.end + "\nOccupants: " + data.occupants + "\nLocation: " + data.location + "\n\n" + data.requirements);
+            var body = encodeURIComponent("Name: " + data.name + (data.company ? "\nCompany: " + data.company : "") + "\nPhone: " + data.phone + "\nDates: " + data.start + " to " + data.end + "\nOccupants: " + data.occupants + (data.location ? "\nLocation: " + data.location : "") + (data.hospital ? "\nHospital: " + data.hospital : "") + (data.budget ? "\nBudget: " + data.budget : "") + "\n\n" + data.requirements);
             msg.innerHTML = (err && err.message && err.message !== "failed" ? err.message + " " : "We couldn't send that just now. ") + 'Please <a href="mailto:hello@404stays.com?subject=Accommodation%20enquiry&body=' + body + '">email us</a> or call (404) 224-9254.';
           });
       });

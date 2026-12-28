@@ -32,6 +32,13 @@ export function toEnquiry(input) {
     `Arrival: ${start}`,
     end ? `Departure: ${end}` : "Departure: not given",
     `Occupants: ${occupants}`,
+    clean(d.segment, 80) && `Segment: ${clean(d.segment, 80)}`,
+    clean(d.role, 80) && `Role: ${clean(d.role, 80)}`,
+    clean(d.hospital, 120) && `Hospital: ${clean(d.hospital, 120)}`,
+    clean(d.bedrooms, 20) && `Bedrooms: ${clean(d.bedrooms, 20)}`,
+    clean(d.budget, 40) && `Monthly budget: ${clean(d.budget, 40)}`,
+    clean(d.pets, 40) && `Pets: ${clean(d.pets, 40)}`,
+    typeof d.partnerShare === "boolean" && `OK to share with partner hosts if we're full: ${d.partnerShare ? "YES" : "NO"}`,
     `Preferred location: ${clean(d.location, 80) || "Any area"}`,
     clean(d.requirements, 3000) && `Requirements: ${clean(d.requirements, 3000)}`,
   ].filter(Boolean);

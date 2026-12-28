@@ -12,6 +12,9 @@
 /stays/modern-midtown-flat-piedmont-park /stays/piedmont-park-place/ 301
 /stays/midtown-1br-piedmont-park-free-parking /stays/midtown-park-suite/ 301
 /corporate /corporate-housing/ 301
+/nurses /healthcare-housing/ 301
+/travel-nurses /healthcare-housing/ 301
+/healthcare /healthcare-housing/ 301
 /insurance-relocations /insurance-housing/ 301
 /contractors /contractor-housing/ 301
 /groups /corporate-housing/ 301

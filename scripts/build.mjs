@@ -12,6 +12,7 @@ const site = read("data/site.json");
 const homes = read("data/properties.json");
 const audiences = read("data/audiences.json");
 const photos = read("data/photos.json");
+const healthcare = read("data/healthcare.json");
 const PUB = join(ROOT, "public");
 const YEAR = new Date().getUTCFullYear();
 const pages = [];
@@ -303,7 +304,7 @@ ${(() => {
     <h2>Housing for teams, families and longer assignments.</h2>
     <p>Furnished apartments and multi-bedroom houses with full kitchens, workspaces and parking. Weekly stays save 10% and monthly stays save 20%, with one team handling everything from quote to check-out.</p>
     <ul class="link-list">
-      ${audiences.slice(0, 7).map((a) => `<li><a href="/${a.slug}/">${esc(a.nav)}<span aria-hidden="true">→</span></a></li>`).join("")}
+      ${audiences.slice(0, 8).map((a) => `<li><a href="/${a.slug}/">${esc(a.nav)}<span aria-hidden="true">→</span></a></li>`).join("")}
     </ul>
     <a class="btn" href="/corporate-housing/#enquire">Request a quote</a>
   </div>
@@ -531,6 +532,130 @@ ${faqBlock(a.faqs)}`;
   return layout({ path: `/${a.slug}/`, title: a.title, description: a.description, image: heroP?.src, body, bodyClass: "page-audience", jsonLd: [svc, faqLd] });
 }
 
+// ---------- healthcare page ----------
+/** Typical 30-night total, using the same discounts as the booking engine's quote. */
+function monthEstimate(h) {
+  const weekend = h.weekendRate || h.rate;
+  const nightly = (30 * (5 * h.rate + 2 * weekend)) / 7;
+  const total = nightly * (1 - h.monthlyDiscount / 100) * (1 - site.directDiscountPercent / 100) + h.cleaningFee;
+  return Math.ceil(total / 10) * 10;
+}
+
+function healthcareForm(kind) {
+  const agency = kind === "agency";
+  const hospitals = healthcare.hospitals.map((x) => x.name);
+  const opt = (list) => list.map((o) => `<option>${esc(o)}</option>`).join("");
+  return `<form class="enquiry" data-enquiry novalidate>
+  <input type="hidden" name="enquiryType" value="${agency ? "corporate" : "stay"}">
+  <input type="hidden" name="segment" value="${agency ? "Healthcare staffing agency or hospital" : "Healthcare professional"}">
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="grid-2">
+    <label class="f"><span>Full name *</span><input name="name" required autocomplete="name" maxlength="200"></label>
+    ${agency
+      ? `<label class="f"><span>Agency or hospital *</span><input name="company" required autocomplete="organization" maxlength="200"></label>`
+      : `<label class="f"><span>I am a</span><select name="role">${opt(healthcare.roles)}</select></label>`}
+    <label class="f"><span>Email *</span><input type="email" name="email" required autocomplete="email" maxlength="320"></label>
+    <label class="f"><span>Phone *</span><input type="tel" name="phone" required autocomplete="tel" maxlength="50"></label>
+    <label class="f"><span>${agency ? "Where will they work?" : "Where will you work?"}</span><select name="hospital"><option value="">Not sure yet</option>${opt(hospitals)}<option>Another location</option></select></label>
+    <label class="f"><span>${agency ? "How many staff? *" : "How many people? *"}</span><input type="number" name="occupants" min="1" max="500" value="${agency ? 2 : 1}" required inputmode="numeric"></label>
+    <label class="f"><span>Move-in date *</span><input type="date" name="start" required></label>
+    <label class="f"><span>Move-out date</span><input type="date" name="end"></label>
+    <label class="f"><span>Bedrooms</span><select name="bedrooms">${opt(["Any", "1", "2", "3", "4 or more"])}</select></label>
+    <label class="f"><span>${agency ? "Monthly budget per person" : "Monthly budget"}</span><select name="budget">${opt(["Not sure yet", "Under $1,500", "$1,500 to $2,000", "$2,000 to $2,500", "$2,500 to $3,000", "$3,000 to $4,000", "Over $4,000"])}</select></label>
+    ${agency ? "" : `<label class="f"><span>Pets</span><select name="pets">${opt(["No pets", "Yes, a cat", "Yes, a dog", "Yes, other"])}</select></label>`}
+  </div>
+  <label class="f"><span>Anything else?</span><textarea name="requirements" rows="3" maxlength="3000" placeholder="${agency ? "Units needed, billing, how often you place staff in Atlanta" : "Parking, night shifts, sharing with a colleague, how you're paid"}"></textarea></label>
+  <label class="check"><input type="checkbox" name="consent" required> <span>I agree to be contacted about this request by phone, text or email. See our <a href="/privacy/">privacy policy</a>.</span></label>
+  <label class="check"><input type="checkbox" name="partnerShare"> <span>Optional: if your homes are full or don't fit, you can share this request with a partner host or broker who may contact me.</span></label>
+  <button class="btn" type="submit">${agency ? "Request agency housing" : "Send my dates"}</button>
+  <p class="form-msg" data-form-msg role="status" aria-live="polite"></p>
+</form>`;
+}
+
+function healthcarePage(a) {
+  const featured = a.homes.map(homeBy).filter(Boolean);
+  const heroP = pick(featured[0], "hero");
+  const nearest = (h) => healthcare.hospitals
+    .flatMap((x) => x.homes.filter(([slug]) => slug === h.slug).map(([, min]) => [x.name, min]))
+    .sort((x, y) => x[1] - y[1]).slice(0, 3);
+  const homeCard = (h) => {
+    const total = monthEstimate(h);
+    return `<article class="card" data-home="${h.slug}">
+  <a class="card-img" href="/stays/${h.slug}/">${img(pick(h, "card"), `${h.name}, ${h.area}, Atlanta`, { sizes: "(min-width: 760px) 50vw, 100vw" })}</a>
+  <div class="card-body">
+    <div class="card-top"><span class="eyebrow">${esc(h.area)}</span>${ratingBadge(h)}</div>
+    <h3><a href="/stays/${h.slug}/">${esc(h.name)}</a></h3>
+    <p class="muted">${facts(h)}</p>
+    <p class="hc-month"><strong>About ${money(total)}</strong> for 30 nights${h.bedrooms > 1 ? `<br><span class="small muted">Around ${money(Math.ceil(total / h.bedrooms / 10) * 10)} per bedroom if ${h.bedrooms} of you share</span>` : ""}</p>
+    <ul class="nearby">${nearest(h).map(([n, m]) => `<li><span>${esc(n)}</span><span class="muted">${m} min</span></li>`).join("")}</ul>
+    <div class="card-actions">
+      <a class="btn" href="/stays/${h.slug}/#book">Check dates</a>
+      <a class="btn btn-ghost" href="/stays/${h.slug}/">View home</a>
+    </div>
+  </div>
+</article>`;
+  };
+  const body = `
+<section class="a-hero">
+  <div class="a-hero-media">${img(heroP, `${featured[0].name}, ${featured[0].area}`, { eager: true })}</div>
+  <div class="hero-shade"></div>
+  <div class="wrap a-hero-inner">
+    <p class="eyebrow light">${esc(a.eyebrow)}</p>
+    <h1>${esc(a.h1)}</h1>
+    <p class="hero-sub">${esc(a.lead)}</p>
+    <div class="cta-actions"><a class="btn btn-gold" href="#request">Send my dates</a><a class="btn btn-ghost light" href="#agencies">For staffing agencies</a></div>
+  </div>
+</section>
+
+<section class="section" id="hospitals" aria-labelledby="hosp-h"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Your commute</p><h2 id="hosp-h">Start with your hospital.</h2></div>
+  <p class="muted">Typical drive times outside rush hour. Allow longer at busy times.</p></div>
+  <div class="hc-hospitals">${healthcare.hospitals.map((x) => `<div class="hc-hospital"><h3>${esc(x.name)}</h3><ul class="nearby">${x.homes.map(([slug, min]) => { const h = homeBy(slug); return `<li><a class="textlink" href="/stays/${slug}/">${esc(h.name)}</a><span class="muted">${min} min drive</span></li>`; }).join("")}</ul></div>`).join("")}</div>
+  <p class="muted small">Working somewhere else? <a class="textlink" href="#request">Tell us where</a> and we will check the drive for you. 404 Stays is independent and is not affiliated with these hospitals.</p>
+</div></section>
+
+<section class="section ivory" id="homes" aria-labelledby="homes-h"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Homes by the month</p><h2 id="homes-h">What a month costs.</h2></div>
+  <p class="muted">Estimates include cleaning, the 20% monthly saving and 10% off for booking direct. You see the exact total for your dates before you pay.</p></div>
+  <div class="cards cards-2">${featured.map(homeCard).join("")}</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="pillars">${a.points.map(([t, d]) => `<div><h2 class="h3">${esc(t)}</h2><p>${esc(d)}</p></div>`).join("")}</div>
+</div></section>
+
+<section class="section ivory" id="request" aria-labelledby="req-h"><div class="wrap enquire-grid">
+  <div>
+    <p class="eyebrow">Nurses & healthcare professionals</p>
+    <h2 id="req-h">Tell us about your assignment.</h2>
+    <p>Send your hospital, dates and budget. Our reservations team replies with homes that fit and clear pricing.</p>
+    <ul class="contact-lines">
+      <li><span class="muted">Call or text</span> <a href="tel:${site.phoneHref}">${esc(site.phone)}</a></li>
+      <li><span class="muted">Email</span> <a href="mailto:${site.email}">${esc(site.email)}</a></li>
+    </ul>
+  </div>
+  ${healthcareForm("nurse")}
+</div></section>
+
+<section class="section" id="agencies" aria-labelledby="ag-h"><div class="wrap enquire-grid">
+  <div>
+    <p class="eyebrow">Staffing agencies & hospitals</p>
+    <h2 id="ag-h">Placing staff in Atlanta?</h2>
+    <p>Send one request for the whole group. We come back with options, monthly pricing and one contact for every stay.</p>
+    <ul class="hc-list">
+      <li>One-bedroom Midtown apartments, or three and four-bedroom houses to share</li>
+      <li>Pay by company card, or ask for a payment link for your accounts team</li>
+      <li>Extensions and date changes handled by the same team</li>
+    </ul>
+  </div>
+  ${healthcareForm("agency")}
+</div></section>
+${faqBlock(a.faqs)}`;
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: a.faqs.map(([q, t]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: t } })) };
+  const svc = { "@context": "https://schema.org", "@type": "Service", name: "Travel nurse and healthcare housing in Atlanta", serviceType: a.nav, provider: { "@type": "LodgingBusiness", name: "404 Stays", url: site.origin }, areaServed: { "@type": "City", name: "Atlanta" }, description: a.description };
+  return layout({ path: `/${a.slug}/`, title: a.title, description: a.description, image: heroP?.src, body, bodyClass: "page-audience page-healthcare", jsonLd: [svc, faqLd] });
+}
+
 // ---------- simple pages ----------
 function contactPage() {
   const body = `<section class="section page-top"><div class="wrap enquire-grid">
@@ -568,7 +693,7 @@ function privacyPage() {
   const body = `<section class="section page-top"><div class="wrap narrow prose">
   <p class="eyebrow">Privacy</p><h1>Privacy policy</h1>
   <p>404 Stays respects your privacy. This page explains what we collect on this website and why.</p>
-  <h2 class="h3">Enquiries</h2><p>When you send an enquiry we collect the details you enter (such as your name, company, email, telephone, dates and requirements) to reply to you and arrange your stay. We keep enquiries in our reservations system and do not sell them.</p>
+  <h2 class="h3">Enquiries</h2><p>When you send an enquiry we collect the details you enter (such as your name, company, email, telephone, dates and requirements) to reply to you and arrange your stay. We keep enquiries in our reservations system. If you tick the optional box allowing it, we may share your request with a partner host or a licensed broker who can help with housing, and we may receive a fee if you book with them. We do not share your request with them without that permission.</p>
   <h2 class="h3">Bookings</h2><p>Reservations are completed on our secure booking system. Card payments are handled by Stripe; we never see or store full card numbers.</p>
   <h2 class="h3">Cookies and analytics</h2><p>Essential cookies keep the site working. With your consent we use analytics and advertising cookies (Google Analytics, Google Ads and Meta) to measure visits and improve our ads. You can change your choice at any time using “Cookie settings” in the footer.</p>
   <h2 class="h3">Your choices</h2><p>To access, correct or delete your information, email <a href="mailto:${site.email}">${site.email}</a>.</p>
@@ -592,7 +717,7 @@ for (const dir of readdirSync(PUB)) {
 }
 write("index.html", homePage());
 for (const h of homes) write(`stays/${h.slug}/index.html`, propertyPage(h));
-for (const a of audiences) write(`${a.slug}/index.html`, audiencePage(a));
+for (const a of audiences) write(`${a.slug}/index.html`, a.template === "healthcare" ? healthcarePage(a) : audiencePage(a));
 write("contact/index.html", contactPage());
 write("booking-policies/index.html", policiesPage());
 write("privacy/index.html", privacyPage());
@@ -629,6 +754,9 @@ const redirects = [
   ["/stays/modern-midtown-flat-piedmont-park", "/stays/piedmont-park-place/"],
   ["/stays/midtown-1br-piedmont-park-free-parking", "/stays/midtown-park-suite/"],
   ["/corporate", "/corporate-housing/"],
+  ["/nurses", "/healthcare-housing/"],
+  ["/travel-nurses", "/healthcare-housing/"],
+  ["/healthcare", "/healthcare-housing/"],
   ["/insurance-relocations", "/insurance-housing/"],
   ["/contractors", "/contractor-housing/"],
   ["/groups", "/corporate-housing/"],

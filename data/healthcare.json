@@ -1,0 +1,14 @@
+{
+  "note": "Drive minutes from Google Maps, weekday mid-afternoon, December 2026. Midtown times are measured from Piedmont Ave NE at 12th St NE, for both Midtown homes.",
+  "hospitals": [
+    { "name": "Emory University Hospital Midtown", "homes": [["midtown-park-suite", 6], ["piedmont-park-place", 6], ["woodlands-retreat", 13]] },
+    { "name": "Piedmont Atlanta Hospital", "homes": [["midtown-park-suite", 11], ["piedmont-park-place", 11], ["woodlands-retreat", 12]] },
+    { "name": "Grady Memorial Hospital", "homes": [["midtown-park-suite", 12], ["piedmont-park-place", 12]] },
+    { "name": "Children's Healthcare of Atlanta, Arthur M. Blank Hospital", "homes": [["midtown-park-suite", 12], ["piedmont-park-place", 12]] },
+    { "name": "Emory University Hospital", "homes": [["midtown-park-suite", 17], ["piedmont-park-place", 17]] },
+    { "name": "Northside Hospital Atlanta", "homes": [["woodlands-retreat", 15]] },
+    { "name": "Emory Hillandale Hospital", "homes": [["lithonia-family-home", 7]] },
+    { "name": "Emory Decatur Hospital", "homes": [["lithonia-family-home", 25]] }
+  ],
+  "roles": ["Travel nurse", "Allied health professional", "Physician or locum", "Resident, fellow or student", "Permanent staff relocating", "Other"]
+}

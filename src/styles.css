@@ -286,6 +286,19 @@ input[type=date]{min-height:28px;min-width:0;display:block}
 .contact-lines li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .contact-lines li .muted{min-width:96px}
 
+/* healthcare page */
+.hc-hospitals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-bottom:20px}
+.hc-hospital{border-top:1px solid var(--gold);padding-top:18px}
+.hc-hospital h3{font-size:1.45rem;margin-bottom:.3em}
+.hc-hospital .nearby li:last-child{border-bottom:0}
+.hc-hospital .nearby .muted,.page-healthcare .card .nearby .muted{white-space:nowrap}
+.hc-month{margin:0 0 6px}
+.hc-month strong{font-family:var(--serif);font-size:1.6rem;font-weight:500}
+.hc-list{padding-left:1.1em;margin:20px 0}
+.hc-list li{margin-bottom:.6em}
+.page-healthcare .a-hero h1{max-width:18ch}
+@media (max-width:760px){.hc-hospitals{grid-template-columns:1fr;gap:24px}}
+
 /* footer */
 .site-footer{background:var(--ivory);color:var(--ink-2);border-top:1px solid var(--line);padding:72px 0 28px;font-size:.92rem}
 .site-footer .logo{color:var(--ink)}

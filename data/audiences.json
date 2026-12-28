@@ -94,6 +94,71 @@
     ]
   },
   {
+    "slug": "healthcare-housing",
+    "template": "healthcare",
+    "nav": "Healthcare & travel nurses",
+    "title": "Travel Nurse & Healthcare Housing in Atlanta | 404 Stays",
+    "description": "Furnished monthly homes in Atlanta for travel nurses and healthcare professionals. See drive times to major hospitals, monthly prices and live availability.",
+    "eyebrow": "Travel nurses & healthcare · Atlanta",
+    "h1": "A real home for your Atlanta assignment.",
+    "lead": "Furnished homes by the month, with drive times to the hospital you'll be working at. Bring your scrubs and a suitcase.",
+    "points": [
+      [
+        "Arrive any hour",
+        "Keyless entry at every home, so late flights and night shifts are no problem."
+      ],
+      [
+        "Cook and unwind",
+        "Your own full kitchen and living space, with the whole home to yourself."
+      ],
+      [
+        "Monthly savings",
+        "Stays of 28 nights or more take 20% off the nightly rate, and booking direct takes a further 10% off."
+      ],
+      [
+        "One team to call",
+        "Call or text our Atlanta reservations team before and during your stay."
+      ]
+    ],
+    "homes": [
+      "midtown-park-suite",
+      "piedmont-park-place",
+      "lithonia-family-home",
+      "woodlands-retreat"
+    ],
+    "enquiryType": "stay",
+    "faqs": [
+      [
+        "Can I book for a 13-week contract?",
+        "Yes. Choose your dates on any home to see the exact total, or send us your contract dates and we will reply with what is open."
+      ],
+      [
+        "What if my contract is extended?",
+        "Tell us as soon as you know. We will extend your stay in the same home if it is free, or help you look at other options."
+      ],
+      [
+        "What if my contract is cancelled?",
+        "Our standard policy applies: cancel 14 or more days before check-in for a full refund, 7 to 14 days before for a 50% refund, and within 7 days there is no refund. If your contract has a cancellation clause, tell us before you book."
+      ],
+      [
+        "How do I pay for a longer stay?",
+        "Standard terms are 50% to confirm and the balance 14 days before arrival. If you are paid a weekly stipend, tell us in your request and we will confirm what we can offer before you commit."
+      ],
+      [
+        "Can I share a house with colleagues?",
+        "Yes. Woodlands Retreat has three bedrooms and Lithonia Family Home has four, so a group can split the monthly cost."
+      ],
+      [
+        "Are pets allowed?",
+        "Our current homes do not accept pets. If you are bringing one, say so in your request and we will tell you if we find something suitable."
+      ],
+      [
+        "What if your homes are full for my dates?",
+        "Send your request anyway. With your permission, we can share it with a partner host who may have a home that fits."
+      ]
+    ]
+  },
+  {
     "slug": "alternative-living-expense-housing",
     "nav": "ALE housing",
     "title": "Additional Living Expense (ALE) Housing in Atlanta | 404 Stays",
