@@ -607,7 +607,7 @@ function healthcarePage(a) {
   };
   const body = `
 <section class="hc-hero">
-  <div class="hc-hero-photo">${hcPhoto(ph.hero, "A smiling nurse in blue scrubs opening a door", { eager: true, sizes: "(min-width: 900px) 55vw, 100vw" })}</div>
+  <div class="hc-hero-photo">${hcPhoto(ph.hero, "A smiling nurse in blue scrubs opening a door", { eager: true, sizes: "(min-width: 900px) 66vw, 100vw" })}</div>
   <div class="hc-hero-copy">
     <p class="eyebrow">${esc(a.eyebrow)}</p>
     <h1>${esc(a.h1)}</h1>
@@ -637,9 +637,9 @@ function healthcarePage(a) {
 </div></section>
 
 <section class="section ivory" id="hospitals" aria-labelledby="hosp-h"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Your commute</p><h2 id="hosp-h">Which hospital are you heading to?</h2></div>
+  <div class="section-head"><div><p class="eyebrow">Your commute</p><h2 id="hosp-h">Choose your hospital.</h2></div>
   <p class="muted">Tap one to see the closest homes. Typical drives outside rush hour.</p></div>
-  <div class="hc-hospitals">${pictured.map((x) => `<button type="button" class="hc-hospital" data-hc-hospital="${esc(x.name)}">${hcPhoto(x.photo, `${x.name}, Atlanta`, { sizes: "(min-width: 900px) 25vw, 50vw" })}<span class="hc-hospital-text"><strong>${esc(x.label ?? x.name)}</strong><span>Closest home ${closest(x)} min</span></span></button>`).join("")}</div>
+  <div class="hc-hospitals">${pictured.map((x) => `<button type="button" class="hc-hospital" data-hc-hospital="${esc(x.name)}"><span class="hc-hospital-img">${hcPhoto(x.photo, `${x.name}, Atlanta`, { sizes: "(min-width: 900px) 25vw, 50vw" })}</span><span class="hc-hospital-text"><strong>${esc(x.label ?? x.name)}</strong><span>Closest home ${closest(x)} min</span></span></button>`).join("")}</div>
   <div class="hc-chips">${others.map((x) => `<button type="button" data-hc-hospital="${esc(x.name)}">${esc(x.name)} <span>${closest(x)} min</span></button>`).join("")}</div>
 </div></section>
 
@@ -664,7 +664,7 @@ function healthcarePage(a) {
   </div>
 </section>
 ${faqBlock(a.faqs)}
-<section class="hc-credits"><div class="wrap"><p>404 Stays is independent and not affiliated with or endorsed by any hospital shown. Hospital photos, cropped: ${pictured.map((x) => `<a href="${x.photo.source}" rel="noopener nofollow" target="_blank">${esc(x.short)}</a> by ${esc(x.photo.by)} (${x.photo.licenseUrl ? `<a href="${x.photo.licenseUrl}" rel="noopener nofollow license" target="_blank">${esc(x.photo.license)}</a>` : esc(x.photo.license)})`).join("; ")}. Nurse photos are stock images from Pexels.</p></div></section>
+<section class="hc-credits"><div class="wrap"><p>404 Stays is independent and not affiliated with or endorsed by any hospital shown. Hospital photos, cropped and color-toned: ${pictured.map((x) => `<a href="${x.photo.source}" rel="noopener nofollow" target="_blank">${esc(x.short)}</a> by ${esc(x.photo.by)} (${x.photo.licenseUrl ? `<a href="${x.photo.licenseUrl}" rel="noopener nofollow license" target="_blank">${esc(x.photo.license)}</a>` : esc(x.photo.license)})`).join("; ")}. Nurse photos are stock images from Pexels.</p></div></section>
 <div class="sticky-book" data-hc-sticky><div><strong>From ${money(Math.min(...featured.map(monthEstimate)))}</strong> <span class="muted">/ month</span></div><a class="btn" href="#request">Get options</a></div>`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: a.faqs.map(([q, t]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: t } })) };
   const svc = { "@context": "https://schema.org", "@type": "Service", name: "Travel nurse and healthcare housing in Atlanta", serviceType: a.nav, provider: { "@type": "LodgingBusiness", name: "404 Stays", url: site.origin }, areaServed: { "@type": "City", name: "Atlanta" }, description: a.description };
