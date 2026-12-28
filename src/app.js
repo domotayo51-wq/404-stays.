@@ -331,6 +331,94 @@
     });
   }
 
+  /* ---------- healthcare page: hospital finder ---------- */
+  function initHealthcare() {
+    var form = $("[data-hc-form]"), finder = $("[data-hc-finder]"), grid = $("[data-hc-homes]");
+    if (!form || !finder || !grid) return;
+    var cards = $$("[data-hc-home]", grid), title = $("[data-hc-title]"), status = $("[data-hc-status]"), all = $("[data-hc-all]"), picked = $("[data-hc-picked]");
+    var start = {}, seq = 0;
+    cards.forEach(function (c) { start[c.dataset.hcHome] = { tag: $("[data-hc-drive]", c).textContent, price: $("[data-hc-price]", c).textContent, per: $("[data-hc-per]", c).textContent, note: $("[data-hc-note]", c).textContent }; });
+    var title0 = title.textContent, status0 = status.textContent;
+    finder.elements.start.min = TODAY;
+
+    function setEnd() { var s = form.elements.start.value; form.elements.end.value = s ? addDays(s, Number(form.elements.weeks.value) * 7) : ""; }
+    form.elements.start.addEventListener("change", setEnd); form.elements.weeks.addEventListener("change", setEnd);
+    form.addEventListener("submit", setEnd, true);
+    form.addEventListener("reset", function () { form.elements.property.value = ""; picked.hidden = true; });
+    if (form.elements.start.value) setEnd();
+
+    function who(kind) {
+      var ag = kind === "agency";
+      $$("[data-hc-who]", form).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.hcWho === kind)); });
+      $$("[data-hc-agency]", form).forEach(function (f) { f.hidden = !ag; });
+      form.elements.company.required = ag; if (!ag) { form.elements.company.value = ""; form.elements.occupants.value = 1; }
+      form.elements.enquiryType.value = ag ? "corporate" : "stay";
+      form.elements.segment.value = ag ? "Healthcare staffing agency or hospital" : "Healthcare professional";
+    }
+    $$("[data-hc-who]", form).forEach(function (b) { b.addEventListener("click", function () { who(b.dataset.hcWho); }); });
+    var cta = $("[data-hc-agency-cta]"); if (cta) cta.addEventListener("click", function () { who("agency"); });
+    $$("[data-hc-ask]").forEach(function (b) {
+      b.addEventListener("click", function () { form.elements.property.value = b.dataset.hcAsk; picked.hidden = false; picked.textContent = "You're asking about " + b.dataset.hcAsk + "."; });
+    });
+
+    function show(hospital) {
+      var n = 0;
+      cards.forEach(function (c) {
+        var d = JSON.parse(c.dataset.drives), m = d[hospital], tag = $("[data-hc-drive]", c);
+        c.hidden = !!hospital && m == null;
+        c.classList.remove("reveal");
+        if (!c.hidden) n++;
+        tag.textContent = m != null ? m + " min to your hospital" : start[c.dataset.hcHome].tag;
+      });
+      cards.slice().sort(function (a, b) { return (JSON.parse(a.dataset.drives)[hospital] || 99) - (JSON.parse(b.dataset.drives)[hospital] || 99); }).forEach(function (c) { if (hospital) grid.appendChild(c); });
+      title.textContent = hospital ? "Homes near " + hospital + "." : title0;
+      all.hidden = !hospital || n === cards.length;
+    }
+    function price() {
+      var s = finder.elements.start.value, w = Number(finder.elements.weeks.value), my = ++seq;
+      function put(c, p, per, note, cls) { $("[data-hc-price]", c).textContent = p; $("[data-hc-per]", c).textContent = per; var e = $("[data-hc-note]", c); e.textContent = note; e.classList.remove("ok", "warn"); if (cls) e.classList.add(cls); }
+      function back() { cards.forEach(function (c) { var o = start[c.dataset.hcHome]; put(c, o.price, o.per, o.note); }); status.textContent = status0; }
+      if (!s || s < TODAY) { back(); return; }
+      var end = addDays(s, w * 7), ids = cards.map(function (c) { return HOMES[c.dataset.hcHome].propertyId; });
+      saveSearch(Object.assign(readSearch(), { checkIn: s, checkOut: end }));
+      status.textContent = "Checking live availability…";
+      loadLive(ids, s, end).then(function (live) {
+        if (my !== seq) return;
+        cards.forEach(function (c) {
+          var L = live.byId[HOMES[c.dataset.hcHome].propertyId], o = start[c.dataset.hcHome];
+          if (!L) { put(c, o.price, o.per, "Ask us about these dates"); return; }
+          var x = quote(L.p, L.overrides, s, end, 1, live.direct);
+          if (x.error) { put(c, o.price, o.per, "Ask us about these dates"); return; }
+          var month = money(Math.round(x.total / x.nights * 30));
+          if (isFree(L, s, end)) put(c, month, "for each 30 nights", "Available for your dates · " + money(Math.round(x.total)) + " in total", "ok");
+          else put(c, month, "for each 30 nights", "Booked for part of your dates. Ask us what we can do.", "warn");
+        });
+        status.textContent = "Live for " + fmtDate(s) + " to " + fmtDate(end) + ", including cleaning and discounts.";
+      }).catch(function () { if (my === seq) { back(); status.textContent = "Live availability is not loading right now. Send your dates and we will check for you."; } });
+    }
+    function go(hospital, target) {
+      var other = hospital === "other";
+      form.elements.hospital.value = other ? "Another hospital" : hospital;
+      show(other ? "" : hospital);
+      document.getElementById(target).scrollIntoView({ block: "start" });
+      track("search", { hospital: hospital || "not chosen", page: location.pathname });
+    }
+    finder.addEventListener("submit", function (e) {
+      e.preventDefault();
+      form.elements.start.value = finder.elements.start.value; form.elements.weeks.value = finder.elements.weeks.value; setEnd();
+      price(); go(finder.elements.hospital.value, finder.elements.hospital.value === "other" ? "request" : "homes");
+    });
+    $$("[data-hc-hospital]").forEach(function (b) { b.addEventListener("click", function () { finder.elements.hospital.value = b.dataset.hcHospital; go(b.dataset.hcHospital, "homes"); }); });
+    $("button", all).addEventListener("click", function () { finder.elements.hospital.value = ""; show(""); });
+
+    var bar = $("[data-hc-sticky]"), pastHero = false, atForm = false;
+    if (bar && "IntersectionObserver" in window) {
+      var upd = function () { bar.classList.toggle("show", pastHero && !atForm); };
+      new IntersectionObserver(function (en) { pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; document.body.classList.toggle("hc-top", en[0].isIntersecting); upd(); }).observe(finder);
+      new IntersectionObserver(function (en) { atForm = en[0].isIntersecting; upd(); }).observe(form);
+    }
+  }
+
   /* ---------- menu ---------- */
   function initMenu() {
     var b = $("[data-menu]"), nav = $("#main-nav");
@@ -501,5 +589,5 @@
     items.forEach(function (x, k) { if (x.getBoundingClientRect().top > window.innerHeight) { x.classList.add("reveal"); x.style.transitionDelay = (k % 3) * 70 + "ms"; io.observe(x); } });
   }
 
-  initMenu(); initConsent(); initSearch(); initBookBox(); initGallery(); initEnquiry(); initTour(); initInlineTour(); initMotion();
+  initMenu(); initConsent(); initSearch(); initBookBox(); initGallery(); initEnquiry(); initHealthcare(); initTour(); initInlineTour(); initMotion();
 })();

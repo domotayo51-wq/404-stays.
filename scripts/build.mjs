@@ -541,120 +541,136 @@ function monthEstimate(h) {
   return Math.ceil(total / 10) * 10;
 }
 
-function healthcareForm(kind) {
-  const agency = kind === "agency";
-  const hospitals = healthcare.hospitals.map((x) => x.name);
+/** One short form for both nurses and agencies; app.js switches between them. */
+function healthcareForm() {
   const opt = (list) => list.map((o) => `<option>${esc(o)}</option>`).join("");
-  return `<form class="enquiry" data-enquiry novalidate>
-  <input type="hidden" name="enquiryType" value="${agency ? "corporate" : "stay"}">
-  <input type="hidden" name="segment" value="${agency ? "Healthcare staffing agency or hospital" : "Healthcare professional"}">
-  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <div class="grid-2">
-    <label class="f"><span>Full name *</span><input name="name" required autocomplete="name" maxlength="200"></label>
-    ${agency
-      ? `<label class="f"><span>Agency or hospital *</span><input name="company" required autocomplete="organization" maxlength="200"></label>`
-      : `<label class="f"><span>I am a</span><select name="role">${opt(healthcare.roles)}</select></label>`}
-    <label class="f"><span>Email *</span><input type="email" name="email" required autocomplete="email" maxlength="320"></label>
-    <label class="f"><span>Phone *</span><input type="tel" name="phone" required autocomplete="tel" maxlength="50"></label>
-    <label class="f"><span>${agency ? "Where will they work?" : "Where will you work?"}</span><select name="hospital"><option value="">Not sure yet</option>${opt(hospitals)}<option>Another location</option></select></label>
-    <label class="f"><span>${agency ? "How many staff? *" : "How many people? *"}</span><input type="number" name="occupants" min="1" max="500" value="${agency ? 2 : 1}" required inputmode="numeric"></label>
-    <label class="f"><span>Move-in date *</span><input type="date" name="start" required></label>
-    <label class="f"><span>Move-out date</span><input type="date" name="end"></label>
-    <label class="f"><span>Bedrooms</span><select name="bedrooms">${opt(["Any", "1", "2", "3", "4 or more"])}</select></label>
-    <label class="f"><span>${agency ? "Monthly budget per person" : "Monthly budget"}</span><select name="budget">${opt(["Not sure yet", "Under $1,500", "$1,500 to $2,000", "$2,000 to $2,500", "$2,500 to $3,000", "$3,000 to $4,000", "Over $4,000"])}</select></label>
-    ${agency ? "" : `<label class="f"><span>Pets</span><select name="pets">${opt(["No pets", "Yes, a cat", "Yes, a dog", "Yes, other"])}</select></label>`}
+  return `<form class="enquiry hc-form" data-enquiry data-hc-form novalidate>
+  <div class="hc-toggle" role="group" aria-label="Who is this for?">
+    <button type="button" aria-pressed="true" data-hc-who="nurse">It's for me</button>
+    <button type="button" aria-pressed="false" data-hc-who="agency">I'm placing staff</button>
   </div>
-  <label class="f"><span>Anything else?</span><textarea name="requirements" rows="3" maxlength="3000" placeholder="${agency ? "Units needed, billing, how often you place staff in Atlanta" : "Parking, night shifts, sharing with a colleague, how you're paid"}"></textarea></label>
-  <label class="check"><input type="checkbox" name="consent" required> <span>I agree to be contacted about this request by phone, text or email. See our <a href="/privacy/">privacy policy</a>.</span></label>
-  <label class="check"><input type="checkbox" name="partnerShare"> <span>Optional: if your homes are full or don't fit, you can share this request with a partner host or broker who may contact me.</span></label>
-  <button class="btn" type="submit">${agency ? "Request agency housing" : "Send my dates"}</button>
+  <input type="hidden" name="enquiryType" value="stay">
+  <input type="hidden" name="segment" value="Healthcare professional">
+  <input type="hidden" name="property" value="">
+  <input type="hidden" name="end" value="">
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="hc-picked" data-hc-picked hidden></p>
+  <div class="grid-2">
+    <label class="f"><span>Name</span><input name="name" required autocomplete="name" maxlength="200"></label>
+    <label class="f"><span>Mobile</span><input type="tel" name="phone" required autocomplete="tel" maxlength="50"></label>
+    <label class="f hc-wide"><span>Email</span><input type="email" name="email" required autocomplete="email" maxlength="320"></label>
+    <label class="f" data-hc-agency hidden><span>Agency or hospital</span><input name="company" autocomplete="organization" maxlength="200"></label>
+    <label class="f" data-hc-agency hidden><span>How many staff?</span><input type="number" name="occupants" min="1" max="500" value="1" inputmode="numeric"></label>
+    <label class="f hc-wide"><span>Hospital</span><select name="hospital"><option value="">Not sure yet</option>${opt(healthcare.hospitals.map((x) => x.name))}<option>Another hospital</option></select></label>
+    <label class="f"><span>Move-in</span><input type="date" name="start" required></label>
+    <label class="f"><span>How long?</span><select name="weeks">${weekOptions()}</select></label>
+    <label class="f hc-wide"><span>Anything we should know? (optional)</span><input name="requirements" maxlength="1000" placeholder="Budget, pets, night shifts, sharing"></label>
+  </div>
+  <label class="check"><input type="checkbox" name="consent" required> <span>I agree to be contacted about this request by phone, text or email. <a href="/privacy/">Privacy policy</a>.</span></label>
+  <label class="check"><input type="checkbox" name="partnerShare"> <span>Optional: if your homes are full, share my request with a partner host or broker who may contact me.</span></label>
+  <button class="btn btn-block" type="submit">Get my options</button>
   <p class="form-msg" data-form-msg role="status" aria-live="polite"></p>
 </form>`;
+}
+function weekOptions() {
+  return [[4, "1 month"], [8, "8 weeks"], [13, "13 weeks"], [26, "26 weeks"]].map(([v, l]) => `<option value="${v}"${v === 13 ? " selected" : ""}>${l}</option>`).join("");
+}
+function hcPhoto(p, alt, { eager = false, sizes = "100vw", cls = "" } = {}) {
+  const base = `/photos/healthcare/${p.file}`;
+  return `<img class="${cls}" src="${base}.webp" srcset="${base}-700.webp 700w, ${base}.webp ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function healthcarePage(a) {
   const featured = a.homes.map(homeBy).filter(Boolean);
-  const heroP = pick(featured[0], "hero");
-  const nearest = (h) => healthcare.hospitals
-    .flatMap((x) => x.homes.filter(([slug]) => slug === h.slug).map(([, min]) => [x.name, min]))
-    .sort((x, y) => x[1] - y[1]).slice(0, 3);
+  const ph = healthcare.photos;
+  const closest = (x) => Math.min(...x.homes.map(([, m]) => m));
+  const drives = (h) => Object.fromEntries(healthcare.hospitals.flatMap((x) => x.homes.filter(([s]) => s === h.slug).map(([, m]) => [x.name, m])));
+  const rated = homes.filter((h) => h.rating);
+  const ratedCount = rated.reduce((s, h) => s + h.rating.count, 0);
+  const review = homes.flatMap((h) => h.reviews.map((r) => ({ ...r, home: h }))).find((r) => r.name === healthcare.review);
+  const pictured = healthcare.hospitals.filter((x) => x.photo), others = healthcare.hospitals.filter((x) => !x.photo);
   const homeCard = (h) => {
-    const total = monthEstimate(h);
-    return `<article class="card" data-home="${h.slug}">
-  <a class="card-img" href="/stays/${h.slug}/">${img(pick(h, "card"), `${h.name}, ${h.area}, Atlanta`, { sizes: "(min-width: 760px) 50vw, 100vw" })}</a>
+    const total = monthEstimate(h), d = drives(h), near = Object.entries(d).sort((x, y) => x[1] - y[1])[0];
+    return `<article class="card hc-home" data-hc-home="${h.slug}" data-drives="${esc(JSON.stringify(d))}">
+  <a class="card-img" href="/stays/${h.slug}/">${img(pick(h, "card"), `${h.name}, ${h.area}, Atlanta`, { sizes: "(min-width: 760px) 50vw, 100vw" })}<span class="card-tag" data-hc-drive>${near[1]} min to ${esc(shortHospital(near[0]))}</span></a>
   <div class="card-body">
-    <div class="card-top"><span class="eyebrow">${esc(h.area)}</span>${ratingBadge(h)}</div>
-    <h3><a href="/stays/${h.slug}/">${esc(h.name)}</a></h3>
-    <p class="muted">${facts(h)}</p>
-    <p class="hc-month"><strong>About ${money(total)}</strong> for 30 nights${h.bedrooms > 1 ? `<br><span class="small muted">Around ${money(Math.ceil(total / h.bedrooms / 10) * 10)} per bedroom if ${h.bedrooms} of you share</span>` : ""}</p>
-    <ul class="nearby">${nearest(h).map(([n, m]) => `<li><span>${esc(n)}</span><span class="muted">${m} min</span></li>`).join("")}</ul>
+    <div class="card-top"><h3><a href="/stays/${h.slug}/">${esc(h.name)}</a></h3>${ratingBadge(h)}</div>
+    <p class="muted">${esc(h.area)} · ${facts(h)}</p>
+    <p class="hc-month"><strong data-hc-price>${money(total)}</strong> <span data-hc-per>a month, estimated</span></p>
+    <p class="small muted" data-hc-note>${h.bedrooms > 1 ? `About ${money(Math.ceil(total / h.bedrooms / 10) * 10)} each if ${h.bedrooms} of you share` : "The whole apartment to yourself"}</p>
     <div class="card-actions">
-      <a class="btn" href="/stays/${h.slug}/#book">Check dates</a>
-      <a class="btn btn-ghost" href="/stays/${h.slug}/">View home</a>
+      <a class="btn" href="#request" data-hc-ask="${esc(h.name)}">Ask about it</a>
+      <a class="btn btn-ghost" href="/stays/${h.slug}/">See inside</a>
     </div>
   </div>
 </article>`;
   };
   const body = `
-<section class="a-hero">
-  <div class="a-hero-media">${img(heroP, `${featured[0].name}, ${featured[0].area}`, { eager: true })}</div>
-  <div class="hero-shade"></div>
-  <div class="wrap a-hero-inner">
-    <p class="eyebrow light">${esc(a.eyebrow)}</p>
+<section class="hc-hero">
+  <div class="hc-hero-photo">${hcPhoto(ph.hero, "A smiling nurse in blue scrubs opening a door", { eager: true, sizes: "(min-width: 900px) 55vw, 100vw" })}</div>
+  <div class="hc-hero-copy">
+    <p class="eyebrow">${esc(a.eyebrow)}</p>
     <h1>${esc(a.h1)}</h1>
-    <p class="hero-sub">${esc(a.lead)}</p>
-    <div class="cta-actions"><a class="btn btn-gold" href="#request">Send my dates</a><a class="btn btn-ghost light" href="#agencies">For staffing agencies</a></div>
+    <p class="hc-lead">${esc(a.lead)}</p>
+    <form class="hc-finder" data-hc-finder novalidate>
+      <label class="f hc-wide"><span>Where will you work?</span><select name="hospital"><option value="">Choose your hospital</option>${healthcare.hospitals.map((x) => `<option>${esc(x.name)}</option>`).join("")}<option value="other">Another hospital</option></select></label>
+      <label class="f"><span>Move-in</span><input type="date" name="start"></label>
+      <label class="f"><span>How long?</span><select name="weeks">${weekOptions()}</select></label>
+      <button class="btn btn-gold" type="submit">Find my home</button>
+    </form>
   </div>
 </section>
 
-<section class="section" id="hospitals" aria-labelledby="hosp-h"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Your commute</p><h2 id="hosp-h">Start with your hospital.</h2></div>
-  <p class="muted">Typical drive times outside rush hour. Allow longer at busy times.</p></div>
-  <div class="hc-hospitals">${healthcare.hospitals.map((x) => `<div class="hc-hospital"><h3>${esc(x.name)}</h3><ul class="nearby">${x.homes.map(([slug, min]) => { const h = homeBy(slug); return `<li><a class="textlink" href="/stays/${slug}/">${esc(h.name)}</a><span class="muted">${min} min drive</span></li>`; }).join("")}</ul></div>`).join("")}</div>
-  <p class="muted small">Working somewhere else? <a class="textlink" href="#request">Tell us where</a> and we will check the drive for you. 404 Stays is independent and is not affiliated with these hospitals.</p>
+<section class="trust" aria-label="Why healthcare staff stay with us"><div class="wrap trust-row">
+  <div><strong>5.0 ★</strong><span>${ratedCount} Airbnb reviews, Midtown homes</span></div>
+  <div><strong>Any hour</strong><span>keyless check-in, days or nights</span></div>
+  <div><strong>Whole home</strong><span>full kitchen, never a shared room</span></div>
+  <div><strong>20% off</strong><span>monthly, plus ${site.directDiscountPercent}% for booking direct</span></div>
 </div></section>
 
-<section class="section ivory" id="homes" aria-labelledby="homes-h"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Homes by the month</p><h2 id="homes-h">What a month costs.</h2></div>
-  <p class="muted">Estimates include cleaning, the 20% monthly saving and 10% off for booking direct. You see the exact total for your dates before you pay.</p></div>
-  <div class="cards cards-2">${featured.map(homeCard).join("")}</div>
+<section class="section" id="homes" aria-labelledby="homes-h"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Homes by the month</p><h2 id="homes-h" data-hc-title>Homes near Atlanta's hospitals.</h2></div>
+  <p class="muted" data-hc-status role="status">Prices include cleaning and both discounts. You see the exact total before you pay.</p></div>
+  <div class="cards cards-2" data-hc-homes>${featured.map(homeCard).join("")}</div>
+  <p class="hc-all" data-hc-all hidden><button type="button" class="linklike">Show every home</button></p>
+  ${review ? `<figure class="hc-review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${esc(review.text)}</blockquote><figcaption>${esc(review.name)}, guest at ${esc(review.home.name)} · ${esc(review.source)} review, ${esc(review.month)}</figcaption></figure>` : ""}
 </div></section>
 
-<section class="section"><div class="wrap">
-  <div class="pillars">${a.points.map(([t, d]) => `<div><h2 class="h3">${esc(t)}</h2><p>${esc(d)}</p></div>`).join("")}</div>
+<section class="section ivory" id="hospitals" aria-labelledby="hosp-h"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Your commute</p><h2 id="hosp-h">Which hospital are you heading to?</h2></div>
+  <p class="muted">Tap one to see the closest homes. Typical drives outside rush hour.</p></div>
+  <div class="hc-hospitals">${pictured.map((x) => `<button type="button" class="hc-hospital" data-hc-hospital="${esc(x.name)}">${hcPhoto(x.photo, `${x.name}, Atlanta`, { sizes: "(min-width: 900px) 25vw, 50vw" })}<span class="hc-hospital-text"><strong>${esc(x.label ?? x.name)}</strong><span>Closest home ${closest(x)} min</span></span></button>`).join("")}</div>
+  <div class="hc-chips">${others.map((x) => `<button type="button" data-hc-hospital="${esc(x.name)}">${esc(x.name)} <span>${closest(x)} min</span></button>`).join("")}</div>
 </div></section>
 
-<section class="section ivory" id="request" aria-labelledby="req-h"><div class="wrap enquire-grid">
-  <div>
-    <p class="eyebrow">Nurses & healthcare professionals</p>
-    <h2 id="req-h">Tell us about your assignment.</h2>
-    <p>Send your hospital, dates and budget. Our reservations team replies with homes that fit and clear pricing.</p>
-    <ul class="contact-lines">
-      <li><span class="muted">Call or text</span> <a href="tel:${site.phoneHref}">${esc(site.phone)}</a></li>
-      <li><span class="muted">Email</span> <a href="mailto:${site.email}">${esc(site.email)}</a></li>
-    </ul>
+<section class="section" id="request" aria-labelledby="req-h"><div class="wrap hc-request">
+  <div class="hc-side">
+    ${hcPhoto(ph.request, "A smiling nurse in blue scrubs", { sizes: "(min-width: 900px) 40vw, 100vw" })}
   </div>
-  ${healthcareForm("nurse")}
+  <div>
+    <h2 id="req-h">Get homes that fit your contract.</h2>
+    <p>Send your dates and our Atlanta team replies with options and clear pricing. In a hurry? <a class="textlink" href="sms:${site.phoneHref}">Text ${esc(site.phone)}</a>.</p>
+    ${healthcareForm()}
+  </div>
 </div></section>
 
-<section class="section" id="agencies" aria-labelledby="ag-h"><div class="wrap enquire-grid">
-  <div>
+<section class="split dark" id="agencies">
+  <div class="split-media">${hcPhoto(ph.team, "Two nurses in green scrubs standing side by side", { sizes: "(min-width: 900px) 50vw, 100vw" })}</div>
+  <div class="split-copy">
     <p class="eyebrow">Staffing agencies & hospitals</p>
-    <h2 id="ag-h">Placing staff in Atlanta?</h2>
-    <p>Send one request for the whole group. We come back with options, monthly pricing and one contact for every stay.</p>
-    <ul class="hc-list">
-      <li>One-bedroom Midtown apartments, or three and four-bedroom houses to share</li>
-      <li>Pay by company card, or ask for a payment link for your accounts team</li>
-      <li>Extensions and date changes handled by the same team</li>
-    </ul>
+    <h2>Placing staff in Atlanta?</h2>
+    <p>One request covers the whole group. Private Midtown apartments, or three and four-bedroom houses to share, with one contact for every stay.</p>
+    <a class="btn btn-gold" href="#request" data-hc-agency-cta>House my team</a>
   </div>
-  ${healthcareForm("agency")}
-</div></section>
-${faqBlock(a.faqs)}`;
+</section>
+${faqBlock(a.faqs)}
+<section class="hc-credits"><div class="wrap"><p>404 Stays is independent and not affiliated with or endorsed by any hospital shown. Hospital photos, cropped: ${pictured.map((x) => `<a href="${x.photo.source}" rel="noopener nofollow" target="_blank">${esc(x.short)}</a> by ${esc(x.photo.by)} (${x.photo.licenseUrl ? `<a href="${x.photo.licenseUrl}" rel="noopener nofollow license" target="_blank">${esc(x.photo.license)}</a>` : esc(x.photo.license)})`).join("; ")}. Nurse photos are stock images from Pexels.</p></div></section>
+<div class="sticky-book" data-hc-sticky><div><strong>From ${money(Math.min(...featured.map(monthEstimate)))}</strong> <span class="muted">/ month</span></div><a class="btn" href="#request">Get options</a></div>`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: a.faqs.map(([q, t]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: t } })) };
   const svc = { "@context": "https://schema.org", "@type": "Service", name: "Travel nurse and healthcare housing in Atlanta", serviceType: a.nav, provider: { "@type": "LodgingBusiness", name: "404 Stays", url: site.origin }, areaServed: { "@type": "City", name: "Atlanta" }, description: a.description };
-  return layout({ path: `/${a.slug}/`, title: a.title, description: a.description, image: heroP?.src, body, bodyClass: "page-audience page-healthcare", jsonLd: [svc, faqLd] });
+  return layout({ path: `/${a.slug}/`, title: a.title, description: a.description, image: `/photos/healthcare/${ph.hero.file}.webp`, body, bodyClass: "page-audience page-healthcare hc-top", jsonLd: [svc, faqLd] });
 }
+function shortHospital(name) { return healthcare.hospitals.find((x) => x.name === name)?.short ?? name; }
 
 // ---------- simple pages ----------
 function contactPage() {

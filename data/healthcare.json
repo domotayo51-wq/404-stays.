@@ -1,14 +1,169 @@
 {
   "note": "Drive minutes from Google Maps, weekday mid-afternoon, December 2026. Midtown times are measured from Piedmont Ave NE at 12th St NE, for both Midtown homes.",
   "hospitals": [
-    { "name": "Emory University Hospital Midtown", "homes": [["midtown-park-suite", 6], ["piedmont-park-place", 6], ["woodlands-retreat", 13]] },
-    { "name": "Piedmont Atlanta Hospital", "homes": [["midtown-park-suite", 11], ["piedmont-park-place", 11], ["woodlands-retreat", 12]] },
-    { "name": "Grady Memorial Hospital", "homes": [["midtown-park-suite", 12], ["piedmont-park-place", 12]] },
-    { "name": "Children's Healthcare of Atlanta, Arthur M. Blank Hospital", "homes": [["midtown-park-suite", 12], ["piedmont-park-place", 12]] },
-    { "name": "Emory University Hospital", "homes": [["midtown-park-suite", 17], ["piedmont-park-place", 17]] },
-    { "name": "Northside Hospital Atlanta", "homes": [["woodlands-retreat", 15]] },
-    { "name": "Emory Hillandale Hospital", "homes": [["lithonia-family-home", 7]] },
-    { "name": "Emory Decatur Hospital", "homes": [["lithonia-family-home", 25]] }
+    {
+      "name": "Emory University Hospital Midtown",
+      "homes": [
+        [
+          "midtown-park-suite",
+          6
+        ],
+        [
+          "piedmont-park-place",
+          6
+        ],
+        [
+          "woodlands-retreat",
+          13
+        ]
+      ],
+      "short": "Emory Midtown",
+      "photo": {
+        "file": "emory-midtown",
+        "w": 644,
+        "h": 483,
+        "by": "Harrison Keely",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Emory_University_Hospital_Midtown_Atlanta,_Georgia.jpg"
+      }
+    },
+    {
+      "name": "Piedmont Atlanta Hospital",
+      "homes": [
+        [
+          "midtown-park-suite",
+          11
+        ],
+        [
+          "piedmont-park-place",
+          11
+        ],
+        [
+          "woodlands-retreat",
+          12
+        ]
+      ],
+      "short": "Piedmont Atlanta"
+    },
+    {
+      "name": "Grady Memorial Hospital",
+      "homes": [
+        [
+          "midtown-park-suite",
+          12
+        ],
+        [
+          "piedmont-park-place",
+          12
+        ]
+      ],
+      "short": "Grady",
+      "photo": {
+        "file": "grady",
+        "w": 980,
+        "h": 738,
+        "by": "Warren LeMay",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Grady_Hospital,_Atlanta,_GA_(46559470875).jpg"
+      }
+    },
+    {
+      "name": "Children's Healthcare of Atlanta, Arthur M. Blank Hospital",
+      "homes": [
+        [
+          "midtown-park-suite",
+          12
+        ],
+        [
+          "piedmont-park-place",
+          12
+        ]
+      ],
+      "short": "Children's",
+      "photo": {
+        "file": "childrens-arthur-blank",
+        "w": 1050,
+        "h": 730,
+        "by": "MurdocZero",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Children%E2%80%99s_Healthcare_of_Atlanta_AMBH.jpg"
+      },
+      "label": "Children's Arthur M. Blank Hospital"
+    },
+    {
+      "name": "Emory University Hospital",
+      "homes": [
+        [
+          "midtown-park-suite",
+          17
+        ],
+        [
+          "piedmont-park-place",
+          17
+        ]
+      ],
+      "short": "Emory University Hospital",
+      "photo": {
+        "file": "emory-university",
+        "w": 924,
+        "h": 622,
+        "by": "Emory University",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "source": "https://commons.wikimedia.org/wiki/File:Emory_University_Hospital_Druid_Hills.jpg"
+      }
+    },
+    {
+      "name": "Northside Hospital Atlanta",
+      "homes": [
+        [
+          "woodlands-retreat",
+          15
+        ]
+      ],
+      "short": "Northside Atlanta"
+    },
+    {
+      "name": "Emory Hillandale Hospital",
+      "homes": [
+        [
+          "lithonia-family-home",
+          7
+        ]
+      ],
+      "short": "Emory Hillandale"
+    },
+    {
+      "name": "Emory Decatur Hospital",
+      "homes": [
+        [
+          "lithonia-family-home",
+          25
+        ]
+      ],
+      "short": "Emory Decatur"
+    }
   ],
-  "roles": ["Travel nurse", "Allied health professional", "Physician or locum", "Resident, fellow or student", "Permanent staff relocating", "Other"]
+  "photos": {
+    "note": "Nurse photos: Pexels licence, photo ids 8460373 (hero), 6129192 (request), 29941468 (team).",
+    "hero": {
+      "file": "nurse-door",
+      "w": 1286,
+      "h": 857
+    },
+    "request": {
+      "file": "nurse-blue",
+      "w": 700,
+      "h": 857
+    },
+    "team": {
+      "file": "nurses-team",
+      "w": 1056,
+      "h": 857
+    }
+  },
+  "review": "Emily"
 }
